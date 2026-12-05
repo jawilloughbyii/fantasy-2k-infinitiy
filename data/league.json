@@ -1,6 +1,6 @@
 {
   "title": "Fantasy 2K Infinity",
-  "completedThrough": 10,
+  "completedThrough": 12,
   "simulationRuns": 20000,
   "teams": [
     {
@@ -127,43 +127,69 @@
           "weekLuck": 0.88888889,
           "delta": null,
           "rank": 9
+        },
+        {
+          "week": 11,
+          "pf": 102.46,
+          "pa": 151.8,
+          "opp": 9,
+          "proj": null,
+          "win": 0,
+          "xw": 0.22222222,
+          "weekLuck": -0.22222222,
+          "delta": null,
+          "rank": 8
+        },
+        {
+          "week": 12,
+          "pf": 114.02,
+          "pa": 117.34,
+          "opp": 5,
+          "proj": null,
+          "win": 0,
+          "xw": 0.11111111,
+          "weekLuck": -0.11111111,
+          "delta": null,
+          "rank": 9
         }
       ],
       "wins": 5,
-      "losses": 5,
+      "losses": 7,
       "divrank": 2,
-      "pf": 1039.5,
-      "pa": 1128.44,
+      "pf": 1255.98,
+      "pa": 1397.58,
       "proj": 491.09,
-      "pd": -88.94,
+      "pd": -141.6,
       "projdelta": 19.65,
       "projPct": 4.001,
-      "xw": 2.88888888,
-      "luck": 2.11111112,
-      "winsAllPlay": 25.99999992,
-      "simWinMean": 2.883,
-      "simRankMean": 4.238,
+      "xw": 3.22222221,
+      "luck": 1.77777779,
+      "winsAllPlay": 28.999999889999998,
+      "simWinMean": 3.22,
+      "simRankMean": 4.436,
       "winDist": [
         0.0,
-        5.515,
-        29.925,
-        40.185,
-        19.875,
-        4.155,
-        0.345,
+        4.025,
+        22.095,
+        36.0,
+        25.89,
+        9.92,
+        1.86,
+        0.19,
+        0.02,
         0.0,
         0.0,
         0.0,
         0.0
       ],
       "rankDist": [
-        0.65,
-        3.79,
-        13.76,
-        34.74,
-        47.06
+        0.68,
+        2.555,
+        9.0,
+        28.065,
+        59.7
       ],
-      "simTop2Pct": 4.4,
+      "simTop2Pct": 3.2,
       "projWeeks": 4
     },
     {
@@ -290,43 +316,69 @@
           "weekLuck": -0.44444444,
           "delta": null,
           "rank": 6
+        },
+        {
+          "week": 11,
+          "pf": 81.66,
+          "pa": 103.34,
+          "opp": 10,
+          "proj": null,
+          "win": 0,
+          "xw": 0.0,
+          "weekLuck": 0.0,
+          "delta": null,
+          "rank": 10
+        },
+        {
+          "week": 12,
+          "pf": 117.64,
+          "pa": 128.74,
+          "opp": 4,
+          "proj": null,
+          "win": 0,
+          "xw": 0.33333333,
+          "weekLuck": -0.33333333,
+          "delta": null,
+          "rank": 7
         }
       ],
       "wins": 7,
-      "losses": 3,
+      "losses": 5,
       "divrank": 1,
-      "pf": 1315.08,
-      "pa": 1223.94,
+      "pf": 1514.38,
+      "pa": 1456.02,
       "proj": 536.41,
-      "pd": 91.14,
+      "pd": 58.36,
       "projdelta": -3.13,
       "projPct": -0.584,
-      "xw": 6.33333333,
-      "luck": 0.66666667,
-      "winsAllPlay": 56.99999997,
-      "simWinMean": 6.337,
-      "simRankMean": 1.381,
+      "xw": 6.66666666,
+      "luck": 0.33333334,
+      "winsAllPlay": 59.99999994,
+      "simWinMean": 6.671,
+      "simRankMean": 1.717,
       "winDist": [
         0.0,
         0.0,
         0.0,
-        0.245,
-        4.075,
-        18.155,
-        33.89,
-        29.015,
-        12.31,
-        2.185,
-        0.125
+        0.225,
+        2.68,
+        13.67,
+        28.27,
+        30.975,
+        17.66,
+        5.645,
+        0.805,
+        0.07,
+        0.0
       ],
       "rankDist": [
-        70.945,
-        21.195,
-        6.69,
-        1.12,
-        0.05
+        51.525,
+        29.57,
+        14.84,
+        3.785,
+        0.28
       ],
-      "simTop2Pct": 92.1,
+      "simTop2Pct": 81.1,
       "projWeeks": 4
     },
     {
@@ -453,43 +505,69 @@
           "weekLuck": -0.22222222,
           "delta": null,
           "rank": 8
+        },
+        {
+          "week": 11,
+          "pf": 100.5,
+          "pa": 144.3,
+          "opp": 7,
+          "proj": null,
+          "win": 0,
+          "xw": 0.11111111,
+          "weekLuck": -0.11111111,
+          "delta": null,
+          "rank": 9
+        },
+        {
+          "week": 12,
+          "pf": 135.02,
+          "pa": 109.5,
+          "opp": 10,
+          "proj": null,
+          "win": 1,
+          "xw": 0.77777778,
+          "weekLuck": 0.22222222,
+          "delta": null,
+          "rank": 3
         }
       ],
-      "wins": 4,
-      "losses": 6,
-      "divrank": 3,
-      "pf": 1096.48,
-      "pa": 1215.04,
+      "wins": 5,
+      "losses": 7,
+      "divrank": 2,
+      "pf": 1332.0,
+      "pa": 1468.84,
       "proj": 480.37,
-      "pd": -118.56,
+      "pd": -136.84,
       "projdelta": -48.83,
       "projPct": -10.165,
-      "xw": 3.66666667,
-      "luck": 0.33333333,
-      "winsAllPlay": 33.000000029999995,
-      "simWinMean": 3.649,
-      "simRankMean": 3.494,
+      "xw": 4.55555556,
+      "luck": 0.44444444,
+      "winsAllPlay": 41.000000039999996,
+      "simWinMean": 4.556,
+      "simRankMean": 3.367,
       "winDist": [
-        0.38,
-        3.53,
-        14.3,
-        27.435,
-        29.855,
-        17.325,
-        5.925,
-        1.135,
-        0.115,
-        0.0,
+        0.085,
+        0.875,
+        5.405,
+        15.435,
+        26.925,
+        27.03,
+        16.75,
+        6.005,
+        1.265,
+        0.2,
+        0.02,
+        0.005,
         0.0
       ],
       "rankDist": [
-        5.74,
-        13.745,
-        24.895,
-        36.565,
-        19.055
+        8.04,
+        14.08,
+        25.155,
+        38.605,
+        14.12
       ],
-      "simTop2Pct": 19.5,
+      "simTop2Pct": 22.1,
       "projWeeks": 4
     },
     {
@@ -616,43 +694,69 @@
           "weekLuck": -0.33333333,
           "delta": null,
           "rank": 7
+        },
+        {
+          "week": 11,
+          "pf": 108.88,
+          "pa": 114.7,
+          "opp": 5,
+          "proj": null,
+          "win": 0,
+          "xw": 0.55555556,
+          "weekLuck": -0.55555556,
+          "delta": null,
+          "rank": 5
+        },
+        {
+          "week": 12,
+          "pf": 128.74,
+          "pa": 117.64,
+          "opp": 2,
+          "proj": null,
+          "win": 1,
+          "xw": 0.55555556,
+          "weekLuck": 0.44444444,
+          "delta": null,
+          "rank": 5
         }
       ],
-      "wins": 4,
-      "losses": 6,
-      "divrank": 3,
-      "pf": 1188.6,
-      "pa": 1242.86,
+      "wins": 5,
+      "losses": 7,
+      "divrank": 2,
+      "pf": 1426.22,
+      "pa": 1475.2,
       "proj": 483.36,
-      "pd": -54.26,
+      "pd": -48.98,
       "projdelta": -54.64,
       "projPct": -11.304,
-      "xw": 4.77777777,
-      "luck": -0.77777777,
-      "winsAllPlay": 42.99999993,
-      "simWinMean": 4.787,
-      "simRankMean": 2.534,
+      "xw": 5.88888889,
+      "luck": -0.88888889,
+      "winsAllPlay": 53.00000001,
+      "simWinMean": 5.887,
+      "simRankMean": 2.321,
       "winDist": [
-        0.015,
-        0.44,
-        3.67,
-        12.83,
-        24.745,
-        28.34,
-        20.02,
-        8.05,
-        1.72,
-        0.17,
+        0.005,
+        0.13,
+        1.06,
+        4.69,
+        12.175,
+        21.605,
+        25.82,
+        20.21,
+        10.105,
+        3.575,
+        0.58,
+        0.045,
         0.0
       ],
       "rankDist": [
-        20.99,
-        28.685,
-        31.075,
-        14.44,
-        4.81
+        30.985,
+        26.325,
+        25.755,
+        13.49,
+        3.445
       ],
-      "simTop2Pct": 49.7,
+      "simTop2Pct": 57.3,
       "projWeeks": 4
     },
     {
@@ -779,43 +883,69 @@
           "weekLuck": -0.77777778,
           "delta": null,
           "rank": 3
+        },
+        {
+          "week": 11,
+          "pf": 114.7,
+          "pa": 108.88,
+          "opp": 4,
+          "proj": null,
+          "win": 1,
+          "xw": 0.77777778,
+          "weekLuck": 0.22222222,
+          "delta": null,
+          "rank": 3
+        },
+        {
+          "week": 12,
+          "pf": 117.34,
+          "pa": 114.02,
+          "opp": 1,
+          "proj": null,
+          "win": 1,
+          "xw": 0.22222222,
+          "weekLuck": 0.77777778,
+          "delta": null,
+          "rank": 8
         }
       ],
-      "wins": 3,
+      "wins": 5,
       "losses": 7,
-      "divrank": 5,
-      "pf": 1228.44,
-      "pa": 1324.42,
+      "divrank": 2,
+      "pf": 1460.48,
+      "pa": 1547.32,
       "proj": 496.73,
-      "pd": -95.98,
+      "pd": -86.84,
       "projdelta": -67.87,
       "projPct": -13.663,
-      "xw": 5.44444445,
-      "luck": -2.44444445,
-      "winsAllPlay": 49.00000005,
-      "simWinMean": 5.439,
-      "simRankMean": 1.987,
+      "xw": 6.44444445,
+      "luck": -1.44444445,
+      "winsAllPlay": 58.00000005,
+      "simWinMean": 6.439,
+      "simRankMean": 1.886,
       "winDist": [
         0.0,
         0.0,
-        0.405,
-        4.03,
-        16.735,
-        30.825,
-        29.97,
-        14.51,
-        3.21,
-        0.3,
-        0.015
+        0.045,
+        0.985,
+        5.745,
+        16.79,
+        28.265,
+        27.38,
+        15.33,
+        4.635,
+        0.755,
+        0.065,
+        0.005
       ],
       "rankDist": [
-        35.56,
-        37.54,
-        20.5,
-        5.42,
-        0.98
+        44.635,
+        29.68,
+        18.915,
+        6.02,
+        0.75
       ],
-      "simTop2Pct": 73.1,
+      "simTop2Pct": 74.3,
       "projWeeks": 4
     },
     {
@@ -942,43 +1072,69 @@
           "weekLuck": 0.11111111,
           "delta": null,
           "rank": 2
+        },
+        {
+          "week": 11,
+          "pf": 102.56,
+          "pa": 112.84,
+          "opp": 8,
+          "proj": null,
+          "win": 0,
+          "xw": 0.33333333,
+          "weekLuck": -0.33333333,
+          "delta": null,
+          "rank": 7
+        },
+        {
+          "week": 12,
+          "pf": 129.34,
+          "pa": 124.64,
+          "opp": 7,
+          "proj": null,
+          "win": 1,
+          "xw": 0.66666667,
+          "weekLuck": 0.33333333,
+          "delta": null,
+          "rank": 4
         }
       ],
-      "wins": 7,
-      "losses": 3,
+      "wins": 8,
+      "losses": 4,
       "divrank": 1,
-      "pf": 1322.82,
-      "pa": 1157.44,
+      "pf": 1554.72,
+      "pa": 1394.92,
       "proj": 498.32,
-      "pd": 165.38,
+      "pd": 159.8,
       "projdelta": 41.74,
       "projPct": 8.376,
-      "xw": 6.55555556,
+      "xw": 7.55555556,
       "luck": 0.44444444,
-      "winsAllPlay": 59.00000004,
-      "simWinMean": 6.55,
-      "simRankMean": 1.769,
+      "winsAllPlay": 68.00000004,
+      "simWinMean": 7.548,
+      "simRankMean": 2.081,
       "winDist": [
         0.0,
-        0.005,
-        0.17,
-        1.25,
-        5.425,
-        14.735,
-        26.02,
-        27.45,
-        18.115,
-        5.97,
-        0.86
+        0.0,
+        0.05,
+        0.385,
+        1.89,
+        6.365,
+        15.405,
+        24.275,
+        24.685,
+        17.34,
+        7.565,
+        1.86,
+        0.18
       ],
       "rankDist": [
-        53.265,
-        25.36,
-        14.16,
-        5.62,
-        1.595
+        37.01,
+        29.84,
+        23.44,
+        7.49,
+        2.22
       ],
-      "simTop2Pct": 78.6,
+      "simTop2Pct": 66.8,
       "projWeeks": 4
     },
     {
@@ -1105,43 +1261,69 @@
           "weekLuck": 0.33333333,
           "delta": null,
           "rank": 4
+        },
+        {
+          "week": 11,
+          "pf": 144.3,
+          "pa": 100.5,
+          "opp": 3,
+          "proj": null,
+          "win": 1,
+          "xw": 0.88888889,
+          "weekLuck": 0.11111111,
+          "delta": null,
+          "rank": 2
+        },
+        {
+          "week": 12,
+          "pf": 124.64,
+          "pa": 129.34,
+          "opp": 6,
+          "proj": null,
+          "win": 0,
+          "xw": 0.44444444,
+          "weekLuck": -0.44444444,
+          "delta": null,
+          "rank": 6
         }
       ],
-      "wins": 5,
-      "losses": 5,
+      "wins": 6,
+      "losses": 6,
       "divrank": 3,
-      "pf": 1093.76,
-      "pa": 1129.52,
+      "pf": 1362.7,
+      "pa": 1359.36,
       "proj": 477.56,
-      "pd": -35.76,
+      "pd": 3.34,
       "projdelta": -7.56,
       "projPct": -1.583,
-      "xw": 3.44444444,
-      "luck": 1.55555556,
-      "winsAllPlay": 30.99999996,
-      "simWinMean": 3.458,
-      "simRankMean": 4.34,
+      "xw": 4.77777777,
+      "luck": 1.22222223,
+      "winsAllPlay": 42.99999993,
+      "simWinMean": 4.79,
+      "simRankMean": 4.126,
       "winDist": [
-        0.235,
-        4.17,
-        16.54,
-        31.055,
-        29.575,
-        14.15,
-        3.705,
-        0.495,
-        0.075,
+        0.015,
+        0.445,
+        3.535,
+        12.365,
+        25.1,
+        29.505,
+        19.125,
+        7.795,
+        1.9,
+        0.21,
+        0.005,
         0.0,
         0.0
       ],
       "rankDist": [
-        1.38,
-        4.405,
-        10.385,
-        26.53,
-        57.3
+        1.655,
+        5.27,
+        14.14,
+        36.68,
+        42.255
       ],
-      "simTop2Pct": 5.8,
+      "simTop2Pct": 6.9,
       "projWeeks": 4
     },
     {
@@ -1268,43 +1450,69 @@
           "weekLuck": 0.0,
           "delta": null,
           "rank": 10
+        },
+        {
+          "week": 11,
+          "pf": 112.84,
+          "pa": 102.56,
+          "opp": 6,
+          "proj": null,
+          "win": 1,
+          "xw": 0.66666667,
+          "weekLuck": 0.33333333,
+          "delta": null,
+          "rank": 4
+        },
+        {
+          "week": 12,
+          "pf": 135.62,
+          "pa": 161.26,
+          "opp": 9,
+          "proj": null,
+          "win": 0,
+          "xw": 0.88888889,
+          "weekLuck": -0.88888889,
+          "delta": null,
+          "rank": 2
         }
       ],
-      "wins": 5,
-      "losses": 5,
+      "wins": 6,
+      "losses": 6,
       "divrank": 3,
-      "pf": 1260.04,
-      "pa": 1174.02,
+      "pf": 1508.5,
+      "pa": 1437.84,
       "proj": 504.31,
-      "pd": 86.02,
+      "pd": 70.66,
       "projdelta": 53.41,
       "projPct": 10.591,
-      "xw": 5.88888888,
-      "luck": -0.88888888,
-      "winsAllPlay": 52.99999992,
-      "simWinMean": 5.905,
-      "simRankMean": 2.229,
+      "xw": 7.44444444,
+      "luck": -1.44444444,
+      "winsAllPlay": 66.99999996,
+      "simWinMean": 7.445,
+      "simRankMean": 2.125,
       "winDist": [
         0.0,
         0.0,
-        0.08,
-        1.2,
-        8.38,
-        26.45,
-        34.55,
-        21.825,
-        6.7,
-        0.815,
+        0.0,
+        0.055,
+        0.78,
+        5.005,
+        16.465,
+        29.11,
+        28.6,
+        15.435,
+        4.115,
+        0.435,
         0.0
       ],
       "rankDist": [
-        28.795,
-        32.98,
-        26.375,
-        10.19,
-        1.66
+        30.53,
+        35.43,
+        26.355,
+        6.345,
+        1.34
       ],
-      "simTop2Pct": 61.8,
+      "simTop2Pct": 66.0,
       "projWeeks": 4
     },
     {
@@ -1431,43 +1639,69 @@
           "weekLuck": 0.44444444,
           "delta": null,
           "rank": 5
+        },
+        {
+          "week": 11,
+          "pf": 151.8,
+          "pa": 102.46,
+          "opp": 1,
+          "proj": null,
+          "win": 1,
+          "xw": 1.0,
+          "weekLuck": 0.0,
+          "delta": null,
+          "rank": 1
+        },
+        {
+          "week": 12,
+          "pf": 161.26,
+          "pa": 135.62,
+          "opp": 8,
+          "proj": null,
+          "win": 1,
+          "xw": 1.0,
+          "weekLuck": 0.0,
+          "delta": null,
+          "rank": 1
         }
       ],
-      "wins": 6,
+      "wins": 8,
       "losses": 4,
-      "divrank": 2,
-      "pf": 1310.24,
-      "pa": 1133.8,
+      "divrank": 1,
+      "pf": 1623.3,
+      "pa": 1371.88,
       "proj": 495.66,
-      "pd": 176.44,
+      "pd": 251.42,
       "projdelta": 33.22,
       "projPct": 6.702,
-      "xw": 6.33333335,
+      "xw": 8.33333335,
       "luck": -0.33333335,
-      "winsAllPlay": 57.00000015,
-      "simWinMean": 6.338,
-      "simRankMean": 1.919,
+      "winsAllPlay": 75.00000015,
+      "simWinMean": 8.32,
+      "simRankMean": 1.578,
       "winDist": [
         0.0,
+        0.0,
+        0.0,
         0.015,
-        0.165,
-        1.73,
-        7.055,
-        17.65,
-        27.28,
-        26.22,
-        14.935,
-        4.39,
-        0.56
+        0.185,
+        1.795,
+        7.27,
+        17.895,
+        27.55,
+        25.425,
+        14.98,
+        4.285,
+        0.6
       ],
       "rankDist": [
-        45.755,
-        27.6,
-        17.625,
-        7.015,
-        2.005
+        60.285,
+        25.01,
+        11.85,
+        2.32,
+        0.535
       ],
-      "simTop2Pct": 73.4,
+      "simTop2Pct": 85.3,
       "projWeeks": 4
     },
     {
@@ -1594,47 +1828,73 @@
           "weekLuck": 0.0,
           "delta": null,
           "rank": 1
+        },
+        {
+          "week": 11,
+          "pf": 103.34,
+          "pa": 81.66,
+          "opp": 2,
+          "proj": null,
+          "win": 1,
+          "xw": 0.44444444,
+          "weekLuck": 0.55555556,
+          "delta": null,
+          "rank": 6
+        },
+        {
+          "week": 12,
+          "pf": 109.5,
+          "pa": 135.02,
+          "opp": 3,
+          "proj": null,
+          "win": 0,
+          "xw": 0.0,
+          "weekLuck": 0.0,
+          "delta": null,
+          "rank": 10
         }
       ],
-      "wins": 4,
-      "losses": 6,
+      "wins": 5,
+      "losses": 7,
       "divrank": 5,
-      "pf": 1178.6,
-      "pa": 1304.08,
+      "pf": 1391.44,
+      "pa": 1520.76,
       "proj": 477.66,
-      "pd": -125.48,
+      "pd": -129.32,
       "projdelta": -70.54,
       "projPct": -14.768,
-      "xw": 4.66666667,
-      "luck": -0.66666667,
-      "winsAllPlay": 42.00000003,
-      "simWinMean": 4.655,
-      "simRankMean": 3.333,
+      "xw": 5.11111111,
+      "luck": -0.11111111,
+      "winsAllPlay": 45.99999999,
+      "simWinMean": 5.124,
+      "simRankMean": 3.887,
       "winDist": [
         0.0,
+        0.07,
+        1.645,
+        8.15,
+        21.465,
+        30.07,
+        24.82,
+        11.03,
+        2.54,
         0.21,
-        2.945,
-        13.205,
-        28.345,
-        31.285,
-        18.53,
-        5.05,
-        0.43,
+        0.0,
         0.0,
         0.0
       ],
       "rankDist": [
-        8.0,
-        16.16,
-        24.445,
-        37.37,
-        14.025
+        2.24,
+        7.935,
+        17.92,
+        42.675,
+        29.23
       ],
-      "simTop2Pct": 24.2,
+      "simTop2Pct": 10.2,
       "projWeeks": 4
     }
   ],
-  "generated": "2026-11-22T14:06:11.697308+00:00",
+  "generated": "2026-12-05T00:11:21.282301+00:00",
   "methodNotes": [
     "Private ESPN backfill reconciled against 40 known scores and opponents for Weeks 1–4.",
     "Only completed periods before ESPN's current matchup period enter scoring calculations.",
@@ -1657,10 +1917,12 @@
     112.04,
     123.22,
     116.65,
-    132.59
+    132.59,
+    112.3,
+    127.31
   ],
-  "leagueAveragePf": 120.34,
-  "leagueMedianPf": 119.75,
+  "leagueAveragePf": 120.25,
+  "leagueMedianPf": 118.5,
   "dnaHistory": [
     {
       "throughWeek": 1,
@@ -2321,104 +2583,236 @@
           "cvPct": 27.3
         }
       ]
+    },
+    {
+      "throughWeek": 11,
+      "status": "observed",
+      "teams": [
+        {
+          "id": 1,
+          "category": "Volatile underdogs",
+          "averagePf": 103.81,
+          "cvPct": 25.73
+        },
+        {
+          "id": 2,
+          "category": "High-upside wildcards",
+          "averagePf": 126.98,
+          "cvPct": 25.67
+        },
+        {
+          "id": 3,
+          "category": "Steady, lower-output",
+          "averagePf": 108.82,
+          "cvPct": 19.21
+        },
+        {
+          "id": 4,
+          "category": "Steady, lower-output",
+          "averagePf": 117.95,
+          "cvPct": 13.78
+        },
+        {
+          "id": 5,
+          "category": "Reliable contenders",
+          "averagePf": 122.1,
+          "cvPct": 17.97
+        },
+        {
+          "id": 6,
+          "category": "Reliable contenders",
+          "averagePf": 129.58,
+          "cvPct": 14.94
+        },
+        {
+          "id": 7,
+          "category": "Volatile underdogs",
+          "averagePf": 112.55,
+          "cvPct": 24.56
+        },
+        {
+          "id": 8,
+          "category": "High-upside wildcards",
+          "averagePf": 124.81,
+          "cvPct": 22.59
+        },
+        {
+          "id": 9,
+          "category": "Reliable contenders",
+          "averagePf": 132.91,
+          "cvPct": 16.07
+        },
+        {
+          "id": 10,
+          "category": "Volatile underdogs",
+          "averagePf": 116.54,
+          "cvPct": 26.57
+        }
+      ]
+    },
+    {
+      "throughWeek": 12,
+      "status": "observed",
+      "teams": [
+        {
+          "id": 1,
+          "category": "Volatile underdogs",
+          "averagePf": 104.67,
+          "cvPct": 24.59
+        },
+        {
+          "id": 2,
+          "category": "High-upside wildcards",
+          "averagePf": 126.2,
+          "cvPct": 24.81
+        },
+        {
+          "id": 3,
+          "category": "Steady, lower-output",
+          "averagePf": 111.0,
+          "cvPct": 19.18
+        },
+        {
+          "id": 4,
+          "category": "Steady, lower-output",
+          "averagePf": 118.85,
+          "cvPct": 13.33
+        },
+        {
+          "id": 5,
+          "category": "Reliable contenders",
+          "averagePf": 121.71,
+          "cvPct": 17.3
+        },
+        {
+          "id": 6,
+          "category": "Reliable contenders",
+          "averagePf": 129.56,
+          "cvPct": 14.31
+        },
+        {
+          "id": 7,
+          "category": "Volatile underdogs",
+          "averagePf": 113.56,
+          "cvPct": 23.49
+        },
+        {
+          "id": 8,
+          "category": "High-upside wildcards",
+          "averagePf": 125.71,
+          "cvPct": 21.6
+        },
+        {
+          "id": 9,
+          "category": "Reliable contenders",
+          "averagePf": 135.28,
+          "cvPct": 16.19
+        },
+        {
+          "id": 10,
+          "category": "Volatile underdogs",
+          "averagePf": 115.95,
+          "cvPct": 25.62
+        }
+      ]
     }
   ],
   "recentDna": [
     {
       "id": 1,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Steady, lower-output",
-      "cvPct": 11.31
+      "cvPct": 8.36
     },
     {
       "id": 2,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
-      "category": "Reliable contenders",
-      "cvPct": 14.54
+      "category": "Steady, lower-output",
+      "cvPct": 15.55
     },
     {
       "id": 3,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Steady, lower-output",
-      "cvPct": 8.4
+      "cvPct": 14.49
     },
     {
       "id": 4,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Reliable contenders",
-      "cvPct": 12.37
+      "cvPct": 7.59
     },
     {
       "id": 5,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Reliable contenders",
-      "cvPct": 13.86
+      "cvPct": 11.92
     },
     {
       "id": 6,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Reliable contenders",
-      "cvPct": 14.09
+      "cvPct": 18.34
     },
     {
       "id": 7,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
-      "category": "Steady, lower-output",
-      "cvPct": 19.37
+      "category": "Reliable contenders",
+      "cvPct": 11.28
     },
     {
       "id": 8,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Steady, lower-output",
-      "cvPct": 19.11
+      "cvPct": 17.38
     },
     {
       "id": 9,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "Reliable contenders",
-      "cvPct": 14.07
+      "cvPct": 5.74
     },
     {
       "id": 10,
       "weeks": [
-        7,
-        10
+        9,
+        12
       ],
       "category": "High-upside wildcards",
-      "cvPct": 27.08
+      "cvPct": 23.94
     }
   ],
   "rosterAnalysis": {
     "status": "validated-final-rosters",
-    "throughWeek": 10,
-    "generatedAt": "2026-11-22T14:06:12.648501+00:00",
+    "throughWeek": 12,
+    "generatedAt": "2026-12-05T00:11:22.445054+00:00",
     "weights": {
       "skill": 1,
       "K": 0.5,
@@ -11316,6 +11710,1768 @@
               }
             ],
             "benchOpportunities": []
+          }
+        ]
+      },
+      {
+        "week": 11,
+        "cutoffs": {
+          "QB": 19.44,
+          "RB": 11.0,
+          "WR": 14.7,
+          "TE": 10.6,
+          "K": 11.0,
+          "DST": 7.0,
+          "FLEX": 10.6
+        },
+        "teams": [
+          {
+            "teamId": 1,
+            "week": 11,
+            "weightedHits": 3.0,
+            "weightedMax": 4.0,
+            "weightedPossible": 8.0,
+            "swrPct": 37.5,
+            "qualifiedStarters": 3,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 1,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "CeeDee Lamb",
+                "position": "WR",
+                "points": 30.2,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Tetairoa McMillan",
+                "position": "WR",
+                "points": 19.1,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Travis Etienne Jr.",
+                "position": "RB",
+                "points": 7.6,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Tyler Warren",
+                "position": "TE",
+                "points": 3.2,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "points": 5.8,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Brandon Aubrey",
+                "position": "K",
+                "points": 10.0,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "DK Metcalf",
+                "position": "WR",
+                "points": 1.2,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Jared Goff",
+                "position": "QB",
+                "points": 20.36,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "Lions D/ST",
+                "position": "DST",
+                "points": 5.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "T.J. Hockenson",
+                "position": "TE",
+                "points": 11.5
+              }
+            ]
+          },
+          {
+            "teamId": 2,
+            "week": 11,
+            "weightedHits": 3.5,
+            "weightedMax": 5.5,
+            "weightedPossible": 8.0,
+            "swrPct": 43.75,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 2.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 2,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Saquon Barkley",
+                "position": "RB",
+                "points": 13.5,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Trey McBride",
+                "position": "TE",
+                "points": 14.8,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Garrett Wilson",
+                "position": "WR",
+                "points": 6.9,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Jaylen Warren",
+                "position": "RB",
+                "points": 4.9,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Courtland Sutton",
+                "position": "WR",
+                "points": 0.0,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Broncos D/ST",
+                "position": "DST",
+                "points": 13.0,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Ka'imi Fairbairn",
+                "position": "K",
+                "points": 6.0,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "C.J. Stroud",
+                "position": "QB",
+                "points": 20.46,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Ryan Flournoy",
+                "position": "WR",
+                "points": 2.1,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Aaron Jones Sr.",
+                "position": "RB",
+                "points": 11.3
+              },
+              {
+                "player": "Xavier Worthy",
+                "position": "WR",
+                "points": 11.8
+              }
+            ]
+          },
+          {
+            "teamId": 3,
+            "week": 11,
+            "weightedHits": 3.5,
+            "weightedMax": 5.5,
+            "weightedPossible": 8.0,
+            "swrPct": 43.75,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 2.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 2,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Jahmyr Gibbs",
+                "position": "RB",
+                "points": 27.8,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Colston Loveland",
+                "position": "TE",
+                "points": 11.9,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Jameson Williams",
+                "position": "WR",
+                "points": 19.3,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Ollie Gordon II",
+                "position": "RB",
+                "points": 8.7,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Chiefs D/ST",
+                "position": "DST",
+                "points": 8.0,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Jordyn Tyson",
+                "position": "WR",
+                "points": 2.0,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Xavier Hutchinson",
+                "position": "WR",
+                "points": 3.3,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Bo Nix",
+                "position": "QB",
+                "points": 11.5,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Cameron Dicker",
+                "position": "K",
+                "points": 8.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Devaughn Vele",
+                "position": "WR",
+                "points": 14.6
+              },
+              {
+                "player": "Cam Ward",
+                "position": "QB",
+                "points": 22.22
+              }
+            ]
+          },
+          {
+            "teamId": 4,
+            "week": 11,
+            "weightedHits": 3.5,
+            "weightedMax": 5.5,
+            "weightedPossible": 8.0,
+            "swrPct": 43.75,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 2.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 2,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "James Cook III",
+                "position": "RB",
+                "points": 17.2,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Chase Brown",
+                "position": "RB",
+                "points": 8.6,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "DeVonta Smith",
+                "position": "WR",
+                "points": 9.1,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "DJ Moore",
+                "position": "WR",
+                "points": 23.1,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Tyler Shough",
+                "position": "QB",
+                "points": 14.28,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Spencer Shrader",
+                "position": "K",
+                "points": 1.0,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Dallas Goedert",
+                "position": "TE",
+                "points": 4.8,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Carnell Tate",
+                "position": "WR",
+                "points": 13.8,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "Bears D/ST",
+                "position": "DST",
+                "points": 17.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Antonio Williams",
+                "position": "WR",
+                "points": 21.2
+              },
+              {
+                "player": "Justice Hill",
+                "position": "RB",
+                "points": 17.6
+              }
+            ]
+          },
+          {
+            "teamId": 5,
+            "week": 11,
+            "weightedHits": 5.0,
+            "weightedMax": 5.0,
+            "weightedPossible": 8.0,
+            "swrPct": 62.5,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 0.0,
+            "benchQualifiedCount": 0,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "Ja'Marr Chase",
+                "position": "WR",
+                "points": 8.1,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Ashton Jeanty",
+                "position": "RB",
+                "points": 27.9,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Nico Collins",
+                "position": "WR",
+                "points": 14.8,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Malik Nabers",
+                "position": "WR",
+                "points": 18.5,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "D'Andre Swift",
+                "position": "RB",
+                "points": 11.9,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Joe Burrow",
+                "position": "QB",
+                "points": 19.9,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "Jets D/ST",
+                "position": "DST",
+                "points": 6.0,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Chase McLaughlin",
+                "position": "K",
+                "points": 3.0,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Brenton Strange",
+                "position": "TE",
+                "points": 4.6,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": []
+          },
+          {
+            "teamId": 6,
+            "week": 11,
+            "weightedHits": 2.5,
+            "weightedMax": 4.5,
+            "weightedPossible": 8.0,
+            "swrPct": 31.25,
+            "qualifiedStarters": 3,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 1.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "QB",
+                "player": "Josh Allen",
+                "position": "QB",
+                "points": 12.16,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "George Pickens",
+                "position": "WR",
+                "points": 23.8,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Tee Higgins",
+                "position": "WR",
+                "points": 12.3,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Javonte Williams",
+                "position": "RB",
+                "points": 24.1,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Bhayshul Tuten",
+                "position": "RB",
+                "points": 8.3,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Stefon Diggs",
+                "position": "WR",
+                "points": 8.5,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Mark Andrews",
+                "position": "TE",
+                "points": 3.4,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Chad Ryland",
+                "position": "K",
+                "points": 1.0,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Bills D/ST",
+                "position": "DST",
+                "points": 9.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Mike Evans",
+                "position": "WR",
+                "points": 22.9
+              }
+            ]
+          },
+          {
+            "teamId": 7,
+            "week": 11,
+            "weightedHits": 5.5,
+            "weightedMax": 5.5,
+            "weightedPossible": 8.0,
+            "swrPct": 68.75,
+            "qualifiedStarters": 6,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 0.0,
+            "benchQualifiedCount": 1,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "Amon-Ra St. Brown",
+                "position": "WR",
+                "points": 14.7,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Breece Hall",
+                "position": "RB",
+                "points": 19.0,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Emeka Egbuka",
+                "position": "WR",
+                "points": 3.8,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "David Montgomery",
+                "position": "RB",
+                "points": 15.4,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Dak Prescott",
+                "position": "QB",
+                "points": 35.9,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Sam LaPorta",
+                "position": "TE",
+                "points": 9.2,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Texans D/ST",
+                "position": "DST",
+                "points": 15.0,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Emmett Johnson",
+                "position": "RB",
+                "points": 24.3,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Cairo Santos",
+                "position": "K",
+                "points": 7.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": []
+          },
+          {
+            "teamId": 8,
+            "week": 11,
+            "weightedHits": 4.0,
+            "weightedMax": 5.0,
+            "weightedPossible": 8.0,
+            "swrPct": 50.0,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 1,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Jonathan Taylor",
+                "position": "RB",
+                "points": 6.7,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Chris Olave",
+                "position": "WR",
+                "points": 19.2,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Zay Flowers",
+                "position": "WR",
+                "points": 16.4,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Luther Burden III",
+                "position": "WR",
+                "points": 3.3,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Trevor Lawrence",
+                "position": "QB",
+                "points": 12.74,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Steelers D/ST",
+                "position": "DST",
+                "points": 6.0,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Will Reichard",
+                "position": "K",
+                "points": 3.0,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Jonah Coleman",
+                "position": "RB",
+                "points": 34.9,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Chig Okonkwo",
+                "position": "TE",
+                "points": 10.6,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Ladd McConkey",
+                "position": "WR",
+                "points": 20.7
+              }
+            ]
+          },
+          {
+            "teamId": 9,
+            "week": 11,
+            "weightedHits": 6.0,
+            "weightedMax": 7.0,
+            "weightedPossible": 8.0,
+            "swrPct": 75.0,
+            "qualifiedStarters": 7,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 3,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Derrick Henry",
+                "position": "RB",
+                "points": 19.1,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Jaylen Waddle",
+                "position": "WR",
+                "points": 9.1,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Bucky Irving",
+                "position": "RB",
+                "points": 19.0,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "George Kittle",
+                "position": "TE",
+                "points": 18.4,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Chuba Hubbard",
+                "position": "RB",
+                "points": 26.0,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Brock Purdy",
+                "position": "QB",
+                "points": 22.2,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Tyler Bass",
+                "position": "K",
+                "points": 17.0,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Adonai Mitchell",
+                "position": "WR",
+                "points": 5.0,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "49ers D/ST",
+                "position": "DST",
+                "points": 16.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Khalil Shakir",
+                "position": "WR",
+                "points": 15.3
+              }
+            ]
+          },
+          {
+            "teamId": 10,
+            "week": 11,
+            "weightedHits": 4.5,
+            "weightedMax": 4.5,
+            "weightedPossible": 8.0,
+            "swrPct": 56.25,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 0.0,
+            "benchQualifiedCount": 0,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Christian McCaffrey",
+                "position": "RB",
+                "points": 14.2,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Justin Jefferson",
+                "position": "WR",
+                "points": 13.7,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Rashee Rice",
+                "position": "WR",
+                "points": 11.3,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Parker Washington",
+                "position": "WR",
+                "points": 18.3,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Tony Pollard",
+                "position": "RB",
+                "points": 11.0,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Caleb Williams",
+                "position": "QB",
+                "points": 14.34,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Isaiah Likely",
+                "position": "TE",
+                "points": 4.5,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Jaguars D/ST",
+                "position": "DST",
+                "points": 3.0,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Cam Little",
+                "position": "K",
+                "points": 13.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": []
+          }
+        ]
+      },
+      {
+        "week": 12,
+        "cutoffs": {
+          "QB": 16.8,
+          "RB": 15.2,
+          "WR": 15.5,
+          "TE": 11.0,
+          "K": 10.0,
+          "DST": 10.0,
+          "FLEX": 13.5
+        },
+        "teams": [
+          {
+            "teamId": 1,
+            "week": 12,
+            "weightedHits": 2.0,
+            "weightedMax": 4.0,
+            "weightedPossible": 8.0,
+            "swrPct": 25.0,
+            "qualifiedStarters": 2,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 1.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "CeeDee Lamb",
+                "position": "WR",
+                "points": 20.4,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Tetairoa McMillan",
+                "position": "WR",
+                "points": 13.7,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Travis Etienne Jr.",
+                "position": "RB",
+                "points": 11.9,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Cam Skattebo",
+                "position": "RB",
+                "points": 7.3,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Brandon Aubrey",
+                "position": "K",
+                "points": 9.0,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "DK Metcalf",
+                "position": "WR",
+                "points": 12.6,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "T.J. Hockenson",
+                "position": "TE",
+                "points": 18.3,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Jared Goff",
+                "position": "QB",
+                "points": 15.82,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Lions D/ST",
+                "position": "DST",
+                "points": 5.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Deebo Samuel Sr.",
+                "position": "WR",
+                "points": 16.9
+              }
+            ]
+          },
+          {
+            "teamId": 2,
+            "week": 12,
+            "weightedHits": 3.5,
+            "weightedMax": 4.5,
+            "weightedPossible": 8.0,
+            "swrPct": 43.75,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 1,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "FLEX",
+                "player": "Jaxon Smith-Njigba",
+                "position": "WR",
+                "points": 26.8,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Saquon Barkley",
+                "position": "RB",
+                "points": 0.7,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Trey McBride",
+                "position": "TE",
+                "points": 18.7,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Garrett Wilson",
+                "position": "WR",
+                "points": 11.4,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Jaylen Warren",
+                "position": "RB",
+                "points": 5.6,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Broncos D/ST",
+                "position": "DST",
+                "points": 8.0,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Matthew Golden",
+                "position": "WR",
+                "points": 4.9,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Ka'imi Fairbairn",
+                "position": "K",
+                "points": 17.0,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "C.J. Stroud",
+                "position": "QB",
+                "points": 24.54,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Aaron Jones Sr.",
+                "position": "RB",
+                "points": 14.0
+              }
+            ]
+          },
+          {
+            "teamId": 3,
+            "week": 12,
+            "weightedHits": 5.0,
+            "weightedMax": 6.5,
+            "weightedPossible": 8.0,
+            "swrPct": 62.5,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 1.5,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.5,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 2,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Jahmyr Gibbs",
+                "position": "RB",
+                "points": 50.2,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Drake London",
+                "position": "WR",
+                "points": 16.8,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Colston Loveland",
+                "position": "TE",
+                "points": -0.5,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Jameson Williams",
+                "position": "WR",
+                "points": 14.0,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Ollie Gordon II",
+                "position": "RB",
+                "points": 18.3,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Jordyn Tyson",
+                "position": "WR",
+                "points": 6.8,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Cam Ward",
+                "position": "QB",
+                "points": 24.42,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Cameron Dicker",
+                "position": "K",
+                "points": 4.0,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Buccaneers D/ST",
+                "position": "DST",
+                "points": 1.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Jalen Coker",
+                "position": "WR",
+                "points": 28.2
+              },
+              {
+                "player": "Chiefs D/ST",
+                "position": "DST",
+                "points": 11.0
+              }
+            ]
+          },
+          {
+            "teamId": 4,
+            "week": 12,
+            "weightedHits": 4.0,
+            "weightedMax": 5.0,
+            "weightedPossible": 8.0,
+            "swrPct": 50.0,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 3,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "James Cook III",
+                "position": "RB",
+                "points": 19.5,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Chase Brown",
+                "position": "RB",
+                "points": 4.0,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Brock Bowers",
+                "position": "TE",
+                "points": 0.0,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "DeVonta Smith",
+                "position": "WR",
+                "points": 45.0,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "DJ Moore",
+                "position": "WR",
+                "points": 3.5,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Christian Watson",
+                "position": "WR",
+                "points": 16.5,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "Vikings D/ST",
+                "position": "DST",
+                "points": 20.0,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Jason Sanders",
+                "position": "K",
+                "points": 11.0,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Kirk Cousins",
+                "position": "QB",
+                "points": 9.24,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Justice Hill",
+                "position": "RB",
+                "points": 14.5
+              }
+            ]
+          },
+          {
+            "teamId": 5,
+            "week": 12,
+            "weightedHits": 3.5,
+            "weightedMax": 4.5,
+            "weightedPossible": 8.0,
+            "swrPct": 43.75,
+            "qualifiedStarters": 4,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 1.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 0,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "Ja'Marr Chase",
+                "position": "WR",
+                "points": 2.5,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Ashton Jeanty",
+                "position": "RB",
+                "points": 13.8,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Nico Collins",
+                "position": "WR",
+                "points": 16.2,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Malik Nabers",
+                "position": "WR",
+                "points": 11.7,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "D'Andre Swift",
+                "position": "RB",
+                "points": 29.2,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Joe Burrow",
+                "position": "QB",
+                "points": 19.14,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "Jets D/ST",
+                "position": "DST",
+                "points": 14.0,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Chase McLaughlin",
+                "position": "K",
+                "points": 0.0,
+                "worthy": false
+              },
+              {
+                "slot": "TE",
+                "player": "Brenton Strange",
+                "position": "TE",
+                "points": 10.8,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": []
+          },
+          {
+            "teamId": 6,
+            "week": 12,
+            "weightedHits": 2.5,
+            "weightedMax": 3.5,
+            "weightedPossible": 8.0,
+            "swrPct": 31.25,
+            "qualifiedStarters": 3,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 1.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 0,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Bijan Robinson",
+                "position": "RB",
+                "points": 26.3,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Josh Allen",
+                "position": "QB",
+                "points": 3.54,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "George Pickens",
+                "position": "WR",
+                "points": 11.7,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Javonte Williams",
+                "position": "RB",
+                "points": 33.3,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Harold Fannin Jr.",
+                "position": "TE",
+                "points": 10.9,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Jakobi Meyers",
+                "position": "WR",
+                "points": 12.0,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Stefon Diggs",
+                "position": "WR",
+                "points": 13.6,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Patriots D/ST",
+                "position": "DST",
+                "points": 13.0,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Chad Ryland",
+                "position": "K",
+                "points": 5.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": []
+          },
+          {
+            "teamId": 7,
+            "week": 12,
+            "weightedHits": 5.0,
+            "weightedMax": 7.5,
+            "weightedPossible": 8.0,
+            "swrPct": 62.5,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 2.5,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 2.5,
+            "benchQualifiedCount": 3,
+            "potentiallyUsefulBenchCount": 3,
+            "slots": [
+              {
+                "slot": "WR",
+                "player": "Amon-Ra St. Brown",
+                "position": "WR",
+                "points": 21.6,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Omarion Hampton",
+                "position": "RB",
+                "points": 19.9,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Breece Hall",
+                "position": "RB",
+                "points": 2.3,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Dak Prescott",
+                "position": "QB",
+                "points": 25.54,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Sam LaPorta",
+                "position": "TE",
+                "points": 14.4,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "KC Concepcion",
+                "position": "WR",
+                "points": 11.3,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Texans D/ST",
+                "position": "DST",
+                "points": 2.0,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Emmett Johnson",
+                "position": "RB",
+                "points": 19.6,
+                "worthy": true
+              },
+              {
+                "slot": "K",
+                "player": "Cairo Santos",
+                "position": "K",
+                "points": 8.0,
+                "worthy": false
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Emeka Egbuka",
+                "position": "WR",
+                "points": 20.4
+              },
+              {
+                "player": "Jacory Croskey-Merritt",
+                "position": "RB",
+                "points": 15.7
+              },
+              {
+                "player": "Matt Gay",
+                "position": "K",
+                "points": 13.0
+              }
+            ]
+          },
+          {
+            "teamId": 8,
+            "week": 12,
+            "weightedHits": 4.5,
+            "weightedMax": 5.5,
+            "weightedPossible": 8.0,
+            "swrPct": 56.25,
+            "qualifiedStarters": 5,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 1.0,
+            "benchQualifiedCount": 4,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "FLEX",
+                "player": "Chris Olave",
+                "position": "WR",
+                "points": 19.9,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Zay Flowers",
+                "position": "WR",
+                "points": 22.0,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Luther Burden III",
+                "position": "WR",
+                "points": 7.5,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Trevor Lawrence",
+                "position": "QB",
+                "points": 16.42,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Will Reichard",
+                "position": "K",
+                "points": 4.0,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Jonah Coleman",
+                "position": "RB",
+                "points": 15.2,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Chig Okonkwo",
+                "position": "TE",
+                "points": 6.8,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Commanders D/ST",
+                "position": "DST",
+                "points": 22.0,
+                "worthy": true
+              },
+              {
+                "slot": "RB",
+                "player": "Chris Rodriguez Jr.",
+                "position": "RB",
+                "points": 21.8,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Jonathan Taylor",
+                "position": "RB",
+                "points": 32.9
+              }
+            ]
+          },
+          {
+            "teamId": 9,
+            "week": 12,
+            "weightedHits": 6.0,
+            "weightedMax": 6.0,
+            "weightedPossible": 8.0,
+            "swrPct": 75.0,
+            "qualifiedStarters": 7,
+            "totalStarters": 9,
+            "missedWeighted": 0.0,
+            "reassignmentWeighted": 0.0,
+            "totalOpportunityWeighted": 0.0,
+            "benchQualifiedCount": 1,
+            "potentiallyUsefulBenchCount": 0,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Kyren Williams",
+                "position": "RB",
+                "points": 16.5,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Jaylen Waddle",
+                "position": "WR",
+                "points": 10.3,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Bucky Irving",
+                "position": "RB",
+                "points": 29.7,
+                "worthy": true
+              },
+              {
+                "slot": "FLEX",
+                "player": "Chuba Hubbard",
+                "position": "RB",
+                "points": 44.0,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Travis Kelce",
+                "position": "TE",
+                "points": 11.1,
+                "worthy": true
+              },
+              {
+                "slot": "QB",
+                "player": "Patrick Mahomes",
+                "position": "QB",
+                "points": 7.16,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Tyler Bass",
+                "position": "K",
+                "points": 11.0,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Adonai Mitchell",
+                "position": "WR",
+                "points": 15.5,
+                "worthy": true
+              },
+              {
+                "slot": "DST",
+                "player": "49ers D/ST",
+                "position": "DST",
+                "points": 16.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": []
+          },
+          {
+            "teamId": 10,
+            "week": 12,
+            "weightedHits": 2.5,
+            "weightedMax": 4.5,
+            "weightedPossible": 8.0,
+            "swrPct": 31.25,
+            "qualifiedStarters": 3,
+            "totalStarters": 9,
+            "missedWeighted": 1.0,
+            "reassignmentWeighted": 1.0,
+            "totalOpportunityWeighted": 2.0,
+            "benchQualifiedCount": 2,
+            "potentiallyUsefulBenchCount": 1,
+            "slots": [
+              {
+                "slot": "RB",
+                "player": "Christian McCaffrey",
+                "position": "RB",
+                "points": 19.1,
+                "worthy": true
+              },
+              {
+                "slot": "WR",
+                "player": "Justin Jefferson",
+                "position": "WR",
+                "points": 15.4,
+                "worthy": false
+              },
+              {
+                "slot": "WR",
+                "player": "Rashee Rice",
+                "position": "WR",
+                "points": 3.9,
+                "worthy": false
+              },
+              {
+                "slot": "FLEX",
+                "player": "Quinshon Judkins",
+                "position": "RB",
+                "points": 8.6,
+                "worthy": false
+              },
+              {
+                "slot": "RB",
+                "player": "Tony Pollard",
+                "position": "RB",
+                "points": 14.2,
+                "worthy": false
+              },
+              {
+                "slot": "QB",
+                "player": "Caleb Williams",
+                "position": "QB",
+                "points": 25.3,
+                "worthy": true
+              },
+              {
+                "slot": "TE",
+                "player": "Isaiah Likely",
+                "position": "TE",
+                "points": 4.0,
+                "worthy": false
+              },
+              {
+                "slot": "DST",
+                "player": "Jaguars D/ST",
+                "position": "DST",
+                "points": 4.0,
+                "worthy": false
+              },
+              {
+                "slot": "K",
+                "player": "Cam Little",
+                "position": "K",
+                "points": 15.0,
+                "worthy": true
+              }
+            ],
+            "benchOpportunities": [
+              {
+                "player": "Tyler Allgeier",
+                "position": "RB",
+                "points": 16.6
+              }
+            ]
           }
         ]
       }
