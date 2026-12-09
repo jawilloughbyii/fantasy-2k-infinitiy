@@ -154,7 +154,7 @@ assert.equal(finale.rows[0].status,'Final leader');
 assert.equal(finale.rows[0].first,1);
 assert.equal(finale.rows[1].first,0);
 assert.equal(finale.rows[0].projected,finale.rows[0].ap);
-assert.equal(names.raceModel(synthetic(15,()=>100),cfg),null,'Postseason cannot enter race model');
+assert.deepStrictEqual(names.raceModel(synthetic(15,(i,w)=>w===14?i*1000:100),cfg),finale,'Postseason scores cannot enter the final regular-season recap');
 
 assert.deepStrictEqual(championshipHistory.legacy_champions.map(x=>[x.season,x.espn_team_id,x.source_league_id]),[[2014,8,791996],[2015,2,791996],[2016,9,791996],[2017,3,791996]]);
 for(const [year,tid,alias] of [[2014,8,"Sleazy Veasey's Teenie Peenie"],[2016,9,"Jaqiuzz so much I Philip Rivers"],[2017,3,"The Bear Jew"]]){
