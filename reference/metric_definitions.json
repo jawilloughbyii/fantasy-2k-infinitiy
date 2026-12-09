@@ -130,5 +130,16 @@
       "Mix and yield use regular-season finalized snapshots only, not pre-lock substitutions or unverified estimates",
       "Preserve corroborated vacant legal starter slots separately from missing lineup data and Unknown acquired players; never inflate the starter denominator with vacancies."
     ]
+  },
+  "allPlayRace": {
+    "regularSeasonWeeks": 14,
+    "minimumWeeks": 6,
+    "scenarioMaximumRemaining": 4,
+    "simulationRuns": 20000,
+    "seed": 20261208,
+    "model": "Independent uniform draws from each franchise's finalized current-season weekly PF; rank all teams jointly each simulated week; add half-credit comparison wins and simulated PF. No lineup projections or matchup adjustments.",
+    "tiebreak": "All-Play comparison wins, then total PF; unresolved exact projected AP/PF ties share rank probability. Completed rankings retain existing actual wins and stable ID display tie-break.",
+    "horizon": "2026 regular-season Weeks 1–14; no playoff predictions.",
+    "bounds": "Strict All-Play-only mathematical bounds; equal totals may be resolved by PF. Simulated zero or one is not proof of elimination or clinching."
   }
 }
