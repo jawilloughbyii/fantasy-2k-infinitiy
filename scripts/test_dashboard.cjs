@@ -110,11 +110,52 @@ const doc={
 const fetch=async()=>({ok:true,json:async()=>data});
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(script,'Dashboard JavaScript missing');
-const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName};})();');
+const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel};})();');
 assert.notEqual(instrumented,script[1],'Champion renderer test hook could not be installed');
 const sandbox={document:doc,window:{scrollTo(){}},fetch,console};
 vm.runInNewContext(instrumented,sandbox,{timeout:5000});
 const names=sandbox.__championshipTest;
+
+const raceConfig=definitions.allPlayRace;
+assert.equal(raceConfig.regularSeasonWeeks,14);
+assert.equal(raceConfig.minimumWeeks,6);
+assert.equal(raceConfig.scenarioMaximumRemaining,4);
+const race=names.raceModel(data,raceConfig);
+if(data.completedThrough>=raceConfig.minimumWeeks&&data.completedThrough<=raceConfig.regularSeasonWeeks){
+ assert.equal(race.rows.length,10);
+ assert.equal(race.left,raceConfig.regularSeasonWeeks-data.completedThrough);
+ for(const r of race.rows){
+  const t=data.teams.find(t=>t.id===r.id);
+  assert.equal(r.ap,Math.round(t.winsAllPlay*2)/2,'Race AP must equal verified standings');
+  assert.equal(r.history.length,data.completedThrough+1);
+  assert.equal(r.history.at(-1),r.ap);
+  assert.ok(r.projected>=r.ap-1e-8&&r.projected<=r.max+1e-8);
+  assert.ok(Math.abs(r.rankProb.reduce((a,b)=>a+b,0)-1)<1e-8);
+  assert.ok(r.best<=r.worst);
+  if(r.best>1)assert.equal(r.first,0,'Mathematical elimination overrides simulation');
+ }
+ assert.ok(Math.abs(race.rows.reduce((a,b)=>a+b.first,0)-1)<1e-8);
+ assert.ok(Math.abs(race.rows.reduce((a,b)=>a+b.top3,0)-3)<1e-8);
+ assert.ok(Math.abs(race.rows.reduce((a,b)=>a+b.projected,0)-45*raceConfig.regularSeasonWeeks)<1e-7,'Every future week contributes exactly 45 league comparison wins');
+ assert.deepStrictEqual(race,names.raceModel(data,raceConfig),'Seeded results must be reproducible');
+}
+const synthetic=(done,score)=>({completedThrough:done,teams:Array.from({length:10},(_,i)=>({id:i+1,wins:0,weeks:Array.from({length:done},(_,w)=>({week:w+1,pf:score(i,w)}))}))});
+const cfg={...raceConfig,simulationRuns:50};
+assert.equal(names.raceModel(synthetic(5,()=>100),cfg),null,'Early season must not forecast');
+const tied=names.raceModel(synthetic(13,()=>100),cfg);
+for(const r of tied.rows){assert.equal(r.ap,58.5);assert.equal(r.projected,63);assert.ok(Math.abs(r.first-.1)<1e-8);assert.ok(Math.abs(r.top3-.3)<1e-8);assert.equal(r.status,'In contention');}
+const runaway=names.raceModel(synthetic(13,i=>200-i*10),cfg);
+assert.equal(runaway.rows[0].status,'Clinched outright');
+assert.equal(runaway.rows[0].first,1);
+assert.equal(runaway.rows[1].status,'Out of first');
+const finale=names.raceModel(synthetic(14,()=>100),cfg);
+assert.equal(finale.left,0);
+assert.equal(finale.rows[0].status,'Final leader');
+assert.equal(finale.rows[0].first,1);
+assert.equal(finale.rows[1].first,0);
+assert.equal(finale.rows[0].projected,finale.rows[0].ap);
+assert.equal(names.raceModel(synthetic(15,()=>100),cfg),null,'Postseason cannot enter race model');
+
 assert.deepStrictEqual(championshipHistory.legacy_champions.map(x=>[x.season,x.espn_team_id,x.source_league_id]),[[2014,8,791996],[2015,2,791996],[2016,9,791996],[2017,3,791996]]);
 for(const [year,tid,alias] of [[2014,8,"Sleazy Veasey's Teenie Peenie"],[2016,9,"Jaqiuzz so much I Philip Rivers"],[2017,3,"The Bear Jew"]]){
  assert.ok(names.teamName({espn_team_id:tid,name:alias},year).includes('League champion: '+year),'Old-era winning alias gets trophy only in the winning season');
@@ -154,6 +195,15 @@ async function main(){
  assert.ok(view.includes('All-Play')&&view.includes('Extra wins')&&view.includes('Form'));
  assert.ok(!view.includes('What if opponents changed?')&&!view.includes('Alternative completed schedules, not future forecasts.'),'PR #43 intentionally removes the Overview What-if disclosure');
  assert.ok(view.includes('How the numbers work'),'Definitions retained in disclosure');
+ assert.ok(view.includes('Race to the Finish · All-Play'),'Overview includes the race module without a fourth nav destination');
+ if(data.completedThrough>=definitions.allPlayRace.minimumWeeks&&data.completedThrough<=definitions.allPlayRace.regularSeasonWeeks){
+  assert.ok(view.indexOf('League Performance</h2>')<view.indexOf('id="all-play-race"')&&view.indexOf('id="all-play-race"')<view.indexOf('Schedule luck · extra wins'));
+  assert.equal((view.match(/class="race-team"/g)||[]).length,10);
+  assert.ok(view.includes('independent of ESPN playoff seeding'));
+  if(race.left){assert.ok(view.includes('Illustrative')&&view.includes('dashed mean projection')&&view.includes('Exact AP/PF ties share rank probability'));}
+  else assert.ok(view.includes('Regular season complete')&&!view.includes('dashed mean projection'));
+ }
+
  assert.ok(view.includes('Positive = favorable schedule · Negative = tougher draw'),'Short luck legend replaces repeated formula');
  assert.ok(!view.includes('PF ranks teams by points scored, not predicted strength.')&&!view.includes('All-play compares each score against all nine teams'),'Remove repeated standings methodology footer');
  assert.ok(view.includes('Ranked by All-Play wins · PF breaks ties'),'All-Play is the initial ranking');
