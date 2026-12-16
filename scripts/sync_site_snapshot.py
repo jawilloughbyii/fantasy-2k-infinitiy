@@ -124,7 +124,16 @@ def record_book_metadata():
         if len(games)!=70:
             raise ValueError('Incomplete record book games')
         matchups[str(year)]=games
-    return {'standings':standings['seasons'],'matchups':matchups}
+    # Match browser JSON's representation of integral scores, preserving all values.
+    def canonical_numbers(value):
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        if isinstance(value, list):
+            return [canonical_numbers(v) for v in value]
+        if isinstance(value, dict):
+            return {k:canonical_numbers(v) for k,v in value.items()}
+        return value
+    return canonical_numbers({'standings':standings['seasons'],'matchups':matchups})
 
 def sync(html,data):
     if data.get('completedThrough',0)<4 or len(data.get('teams',[]))!=10:raise ValueError('Incomplete approved dataset')
