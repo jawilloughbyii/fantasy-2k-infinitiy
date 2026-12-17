@@ -192,7 +192,7 @@ async function main(){
  const click=(selector,dataset)=>events.click({target:{closest(q){return q===selector?{dataset}:null;}}});
  const tab=name=>{click('[data-tab]',{tab:name});return node('view').innerHTML;};
  const sub=(kind,value)=>{click('[data-'+kind+'-view]',{[kind+'View']:value});return node('view').innerHTML;};
- assert.deepStrictEqual((html.match(/class="navbtn[^"]*" data-tab="[^"]+"/g)||[]).map(x=>x.match(/data-tab="([^"]+)"/)[1]),['overview','teams','history']);
+ assert.deepStrictEqual((html.match(/class="navbtn[^"]*" data-tab="[^"]+"/g)||[]).map(x=>x.match(/data-tab="([^"]+)"/)[1]),['overview','teams','playoffs','history']);
  assert.equal((node('mobileNav').innerHTML.match(/<option value=/g)||[]).length,3,'Mobile navigation also has three destinations');
  assert.ok(html.includes('id="weekStatus"')&&!html.includes('id="sourceStatus"')&&!html.includes('id="sideStatus"')&&!html.includes('id="footerStatus"'),'Only one persistent data-status indicator remains');
  assert.equal(node('weekStatus').textContent,`2026 · Finalized through Week ${data.completedThrough}`,'Data-status indicator is based on approved completed weeks');
@@ -427,6 +427,17 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  }
  assert.ok(view.includes('Quattro Padres'),'The current Padres franchise is identified for its historical title');
  assert.ok(view.includes('2025 Playoff bracket')&&view.includes('Comepig')&&view.includes('seed 7'),'2025 bracket and seeding caveat appear');
+ let playoffView=tab('playoffs');
+ assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Postseason results awaiting verification')&&!playoffView.includes('Playoff matchup log'));
+ events.change({target:{id:'postseasonYear',value:'2025'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('2025 Playoff Center')&&playoffView.includes('134.38')&&playoffView.includes('91.96')&&playoffView.includes('Comepig')&&playoffView.includes('0.16 pts')&&playoffView.includes('Playoff matchup log'));
+ events.change({target:{id:'postseasonWeek',value:'17'}});playoffView=node('view').innerHTML;
+ assert.equal((playoffView.split('<tbody>')[1].split('</tbody>')[0].match(/<tr>/g)||[]).length,1,'Round filter limits matchup table');
+ events.change({target:{id:'postseasonYear',value:'2014'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('ESPN recorded tiebreak winner')&&playoffView.includes('4 teams · 0 byes'));
+ events.change({target:{id:'postseasonYear',value:'2015'}});assert.ok(node('view').innerHTML.includes('semifinal winner field conflicts'));
+ events.change({target:{id:'postseasonYear',value:'2019'}});assert.ok(node('view').innerHTML.includes('No recovered postseason records'));
+ view=tab('history');
  events.change({target:{id:'playoffYear',value:'2022'}});
  view=node('view').innerHTML;
  assert.ok(view.includes('2022 Playoff bracket')&&view.includes('123.43')&&view.includes('109.77'),'2022 championship final is shown');
