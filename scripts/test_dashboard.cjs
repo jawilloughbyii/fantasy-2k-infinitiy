@@ -43,6 +43,15 @@ const historyEmbedded={
 };
 assert.deepStrictEqual(embedded('championships'),historyEmbedded,'Embedded champion metadata must match the verified reference files');
 assert.deepStrictEqual(embedded('historicalscores'),historicalScores,'Embedded historical scores must come from the sanctioned reference file');
+const recordBook=embedded('recordbook');
+const officialLegacy=JSON.parse(fs.readFileSync(path.join(ROOT,'reference/historical_legacy_official_standings_2014_2017.json'),'utf8'));
+assert.deepStrictEqual(recordBook.standings,officialLegacy.seasons);
+for(const year of [2014,2015,2016,2017]){
+ const source=JSON.parse(fs.readFileSync(path.join(ROOT,'research/espn-791996-2014-2017','season_'+year+'.json'),'utf8'));
+ const games=source.matchups.filter(m=>m.week<=14&&m.playoff_tier_type==='NONE').map(m=>({week:m.week,matchup_id:m.matchup_id,winner:m.winner,sides:m.sides.map(s=>({side:s.side,espn_team_id:s.espn_team_id,points:s.points}))}));
+ assert.equal(games.length,70);
+ assert.deepStrictEqual(recordBook.matchups[year],games);
+}
 assert.deepStrictEqual(embedded('historicalplayoffs'),playoffHistory,'Embedded playoffs must match the validated bracket reference');
 assert.deepStrictEqual(embedded('historicaldrafts'),draftHistory,'Embedded drafts must match source-verified JSON');
 assert.deepStrictEqual(embedded('legacydrafts'),legacyDrafts,'Embedded 2014-17 ESPN drafts must match source-verified JSON');
@@ -104,13 +113,13 @@ function node(id){
  return elements.get(id);
 }
 const doc={
- getElementById(id){const el=node(id);if(id==='fantasydata')el.textContent=JSON.stringify(data);if(id==='metricdefs')el.textContent=JSON.stringify(definitions);if(id==='acquisitiondna')el.textContent=JSON.stringify(acquisitionDna);if(id==='championships')el.textContent=JSON.stringify(historyEmbedded);if(id==='historicalscores')el.textContent=JSON.stringify(historicalScores);if(id==='historicalplayoffs')el.textContent=JSON.stringify(playoffHistory);if(id==='historicaldrafts')el.textContent=JSON.stringify(draftHistory);if(id==='legacydrafts')el.textContent=JSON.stringify(legacyDrafts);if(id==='historicaldraftgrades')el.textContent=JSON.stringify(gradedDrafts);return el;},querySelectorAll:()=>[],
+ getElementById(id){const el=node(id);if(id==='fantasydata')el.textContent=JSON.stringify(data);if(id==='metricdefs')el.textContent=JSON.stringify(definitions);if(id==='acquisitiondna')el.textContent=JSON.stringify(acquisitionDna);if(id==='championships')el.textContent=JSON.stringify(historyEmbedded);if(id==='historicalscores')el.textContent=JSON.stringify(historicalScores);if(id==='recordbook')el.textContent=JSON.stringify(recordBook);if(id==='historicalplayoffs')el.textContent=JSON.stringify(playoffHistory);if(id==='historicaldrafts')el.textContent=JSON.stringify(draftHistory);if(id==='legacydrafts')el.textContent=JSON.stringify(legacyDrafts);if(id==='historicaldraftgrades')el.textContent=JSON.stringify(gradedDrafts);return el;},querySelectorAll:()=>[],
  addEventListener(name,handler){events[name]=handler}
 };
 const fetch=async()=>({ok:true,json:async()=>data});
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(script,'Dashboard JavaScript missing');
-const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel};})();');
+const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats,playoffPairStats,playoffRosterStats};})();');
 assert.notEqual(instrumented,script[1],'Champion renderer test hook could not be installed');
 const sandbox={document:doc,window:{scrollTo(){}},fetch,console};
 vm.runInNewContext(instrumented,sandbox,{timeout:5000});
@@ -183,8 +192,8 @@ async function main(){
  const click=(selector,dataset)=>events.click({target:{closest(q){return q===selector?{dataset}:null;}}});
  const tab=name=>{click('[data-tab]',{tab:name});return node('view').innerHTML;};
  const sub=(kind,value)=>{click('[data-'+kind+'-view]',{[kind+'View']:value});return node('view').innerHTML;};
- assert.deepStrictEqual((html.match(/class="navbtn[^"]*" data-tab="[^"]+"/g)||[]).map(x=>x.match(/data-tab="([^"]+)"/)[1]),['overview','teams','history']);
- assert.equal((node('mobileNav').innerHTML.match(/<option value=/g)||[]).length,3,'Mobile navigation also has three destinations');
+ assert.deepStrictEqual((html.match(/class="navbtn[^"]*" data-tab="[^"]+"/g)||[]).map(x=>x.match(/data-tab="([^"]+)"/)[1]),['overview','teams','playoffs','history']);
+ assert.equal((node('mobileNav').innerHTML.match(/<option value=/g)||[]).length,4,'Mobile navigation has four destinations');
  assert.ok(html.includes('id="weekStatus"')&&!html.includes('id="sourceStatus"')&&!html.includes('id="sideStatus"')&&!html.includes('id="footerStatus"'),'Only one persistent data-status indicator remains');
  assert.equal(node('weekStatus').textContent,`2026 · Finalized through Week ${data.completedThrough}`,'Data-status indicator is based on approved completed weeks');
  assert.ok(view.includes('<h2>League Performance</h2>')&&view.includes('Schedule luck · extra wins'),'Overview presents performance rankings and independent schedule luck');
@@ -358,6 +367,23 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  assert.ok(view.includes('Bench upgrades:')&&view.includes('Weekly opponent scores'),'Original lineup/box-score evidence stays available');
  assert.ok(view.includes('Finalized hindsight, not pregame predictions.')&&view.includes(`Week ${data.completedThrough} cutoff:`),'Retain crucial hindsight caveat and actual final-week cutoff');
  view=tab('history');
+ assert.ok(view.includes('2026 Season Records')&&view.includes('ESPN team ID')&&view.includes('1,865.00'));
+ view=sub('history','scores');
+ assert.ok(view.includes('2026 Weekly Scores')&&view.includes(data.completedThrough*10+' finalized team-week scores'));
+ events.change({target:{id:'recordYear',value:'2014'}});
+ view=node('view').innerHTML;
+ assert.ok(view.includes('2014 Weekly Scores')&&view.includes('1,662.00'));
+ view=sub('history','records');
+ assert.ok(view.includes('1,701.00')&&view.includes('2014 Season Records'));
+ view=sub('history','games');
+ assert.ok(view.includes('70 verified games')&&view.includes('Recorded winner'));
+ events.change({target:{id:'recordYear',value:'2021'}});
+ assert.ok(node('view').innerHTML.includes('Opponent pairings for this season are not in the verified archive'));
+ events.change({target:{id:'recordYear',value:'2019'}});
+ assert.ok(node('view').innerHTML.includes('No verified records recovered for 2019'));
+ events.change({target:{id:'recordYear',value:'2026'}});
+ assert.ok(node('view').innerHTML.includes((data.completedThrough*5)+' verified games'));
+ view=sub('history','yearbook');
  assert.ok(view.includes('2025 Yearbook')&&view.includes('Regular-season scoring order'),'Yearbook built from actual completed scoring');
  assert.ok(!view.includes('This yearbook uses finalized regular-season scoring data.'),'Do not repeat yearbook methodology');
  assert.ok(view.includes('Rebuilt Golden Ponies'),'2025 scoring leader visible');
@@ -401,6 +427,34 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  }
  assert.ok(view.includes('Quattro Padres'),'The current Padres franchise is identified for its historical title');
  assert.ok(view.includes('2025 Playoff bracket')&&view.includes('Comepig')&&view.includes('seed 7'),'2025 bracket and seeding caveat appear');
+ let playoffView=tab('playoffs');
+ assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Postseason results awaiting verification')&&!playoffView.includes('Playoff matchup log'));
+ events.change({target:{id:'previewA',value:'1'}});events.change({target:{id:'previewB',value:'2'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('comparison only')&&playoffView.includes('Matchup charts')&&playoffView.includes('Roster ceiling'));
+ const rosterStats=names.playoffRosterStats(2026,1,15);assert.ok(rosterStats.efficiency>0&&rosterStats.ceiling>0&&rosterStats.swr>0);
+ assert.ok(Math.abs(rosterStats.ceiling*rosterStats.efficiency/100-rosterStats.swr)<1e-8);
+ events.change({target:{id:'postseasonYear',value:'2025'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('2025 Playoff Center')&&playoffView.includes('134.38')&&playoffView.includes('91.96')&&playoffView.includes('Comepig')&&!playoffView.includes('Closest game')&&!playoffView.includes('<th>Margin</th>')&&playoffView.includes('Head-to-head matchup analysis')&&playoffView.includes('Playoff matchup log'));
+ const postseason=names.postseasonRecord(2025),champGame=postseason.games.find(g=>g.week===17),general=names.playoffScoutingStats(postseason,champGame,1,8),jazz=names.playoffScoutingStats(postseason,champGame,8,1);
+ assert.ok(Math.abs(general.recent-(144.84+114.46+130.02)/3)<1e-8,'Recent form excludes selected game and includes prior bye score');
+ assert.ok(Math.abs(jazz.recent-(125.54+156.62+146.50)/3)<1e-8);
+ assert.equal(general.playoffAvg,130.02);
+ assert.equal(general.head,null,'Missing actual pairings are not inferred');
+ assert.equal(general.efficiency,null);assert.equal(general.ceiling,null);
+ assert.ok(Math.abs(general.model+jazz.model-100)<1e-9);
+ assert.ok(Math.abs(general.pairPct+jazz.pairPct-100)<1e-9);
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(names.playoffPairStats([10,20,30],[20,20,10]))),{wins:1,losses:1,ties:1,model:100*5.5/9});
+ assert.ok(playoffView.includes('Matchup charts')&&playoffView.includes('Pairwise all-play record')&&playoffView.includes('Last 3 scoring weeks volatility'));
+ events.change({target:{id:'postseasonMatch',value:'72'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('Quarterfinals · Week 15 · pre-matchup scouting snapshot'));
+ assert.equal(names.playoffScoutingStats(postseason,postseason.games.find(g=>g.id===72),8,9).playoffAvg,null);
+ events.change({target:{id:'postseasonWeek',value:'17'}});playoffView=node('view').innerHTML;
+ assert.equal((playoffView.split('<tbody>').at(-1).split('</tbody>')[0].match(/<tr>/g)||[]).length,1,'Round filter limits matchup table');
+ events.change({target:{id:'postseasonYear',value:'2014'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('ESPN recorded tiebreak winner')&&playoffView.includes('4 teams · 0 byes'));
+ events.change({target:{id:'postseasonYear',value:'2015'}});assert.ok(node('view').innerHTML.includes('semifinal winner field conflicts'));
+ events.change({target:{id:'postseasonYear',value:'2019'}});assert.ok(node('view').innerHTML.includes('No recovered postseason records'));
+ view=tab('history');
  events.change({target:{id:'playoffYear',value:'2022'}});
  view=node('view').innerHTML;
  assert.ok(view.includes('2022 Playoff bracket')&&view.includes('123.43')&&view.includes('109.77'),'2022 championship final is shown');
@@ -452,13 +506,27 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  assert.ok(view.includes('Full W1–W4 executed acquisition chain'),'Live sourcing status explains incomplete chronological verification');
  assert.ok(view.includes('attainable weighted quality points')&&!view.includes('NaN%'),'Current execution comes from independently validated roster ceiling, not source attribution');
  view=sub('history','legacy');
+ assert.ok(view.includes('All-time Franchise Leaderboard')&&view.includes('18,481.00')&&view.includes('Team Figueroa'),'All verified current and former franchises included');
+ const lifetime=names.allTimeFranchiseRows();
+ assert.equal(lifetime.length,11);
+ assert.equal(lifetime.reduce((n,r)=>n+r.games,0),1260+10*Math.min(14,data.completedThrough));
+ assert.equal(lifetime.reduce((n,r)=>n+r.seasons,0),100);
+ assert.ok(Math.abs(lifetime.reduce((n,r)=>n+r.pf,0)-(historicalScores.seasons.flatMap(s=>s.teams.flatMap(t=>t.scores)).reduce((n,v)=>n+v,0)+data.teams.flatMap(t=>t.weeks.filter(w=>w.week<=14).map(w=>w.pf)).reduce((n,v)=>n+v,0)))<.001);
+ assert.ok(Math.abs(lifetime.reduce((n,r)=>n+r.ap,0)-lifetime.reduce((n,r)=>n+r.comparisons,0)/2)<.001);
+ assert.equal(lifetime.reduce((n,r)=>n+r.titles,0),9);
+ assert.equal(lifetime.find(r=>r.fid==='franchise-06-current-2024').seasons,9);
+ assert.equal(lifetime.find(r=>r.fid==='franchise-06-legacy-2023').seasons,7);
+ assert.equal(lifetime.find(r=>r.fid==='franchise-05').seasons,4);
+ events.change({target:{id:'legacySort',value:'relative'}});
+ view=node('view').innerHTML;
+ assert.ok(view.includes('value="relative" selected')&&view.includes('5.18%'));
  assert.ok(view.includes('Franchise Legacy'));
  assert.ok(view.includes('Historical Acquisition DNA')&&view.includes('No verified historical starter-source seasons yet'),'Historical section honestly awaits original-era transactions and roster provenance');
  assert.ok(view.includes('mRoster returns identical')&&view.includes('Full 14-week source'),'Era-specific historical provenance blockage and next step appear');
  assert.ok(view.includes('Got Rice?')&&view.includes('2025')&&view.includes('2024')&&view.includes('2022')&&view.includes('2021'),'Returning franchise recovers old-league years');
  assert.ok(view.includes('Fully Staffed Young Hoes')&&view.includes('Let&#39;s Go Brandin'),'Historic aliases belong to current team owner');
  assert.ok(!view.includes('2023</td><td class="tiny">'),'Absent owner must have a gap in 2023');
- assert.ok(!view.includes('Team Figueroa'),'2023 owner cannot inherit legacy history');
+ assert.ok(!view.split('id="franchiseLegacyDetail"')[1].includes('Team Figueroa'),'2023 owner cannot inherit selected franchise detail');
  assert.ok(view.includes('2023 ESPN slot 6 belongs to a different franchise and is excluded here.'),'Affected franchise retains identity continuity caveat');
  click('[data-tab]',{tab:'overview'});
  assert.equal(node('pageTitle').textContent,'League Performance','Returning to Overview retains the new League Performance title');

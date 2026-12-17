@@ -110,6 +110,31 @@ def championship_metadata():
 def identity_leagues():
     return json.loads(IDENTITIES.read_text(encoding='utf8'))['league_ids_by_season']
 
+def record_book_metadata():
+    """Preserve only verified original-era standings and regular-season game facts."""
+    standings=json.loads((ROOT/'reference'/'historical_legacy_official_standings_2014_2017.json').read_text(encoding='utf8'))
+    if standings['status']!='verified_official_wlt_pf_pa_official_rank_not_returned':
+        raise ValueError('Unverified record book standings')
+    matchups={}
+    for year in range(2014,2018):
+        archive=json.loads((ROOT/'research'/'espn-791996-2014-2017'/f'season_{year}.json').read_text(encoding='utf8'))
+        if archive['league_id']!=791996 or archive['verification']['regular_season']!='70_game_14_week_reconciled':
+            raise ValueError('Unverified legacy matchup source')
+        games=[{**{k:m[k] for k in ('week','matchup_id','winner')},'sides':[{k:s[k] for k in ('side','espn_team_id','points')} for s in m['sides']]} for m in archive['matchups'] if m['week']<=14 and m['playoff_tier_type']=='NONE']
+        if len(games)!=70:
+            raise ValueError('Incomplete record book games')
+        matchups[str(year)]=games
+    # Match browser JSON's representation of integral scores, preserving all values.
+    def canonical_numbers(value):
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        if isinstance(value, list):
+            return [canonical_numbers(v) for v in value]
+        if isinstance(value, dict):
+            return {k:canonical_numbers(v) for k,v in value.items()}
+        return value
+    return canonical_numbers({'standings':standings['seasons'],'matchups':matchups})
+
 def sync(html,data):
     if data.get('completedThrough',0)<4 or len(data.get('teams',[]))!=10:raise ValueError('Incomplete approved dataset')
     match=PATTERN.search(html)
@@ -165,6 +190,9 @@ def sync(html,data):
     if source.get('league_id')!=data.get('leagueId',418244680):
         raise ValueError('Historical scoring league mismatch')
     updated=updated[:historical.start(2)]+safe_json(source)+updated[historical.end(2):]
+    book=re.search(r'(<script id="recordbook" type="application/json">)(.*?)(</script>)',updated,re.S)
+    if not book:raise ValueError('Missing record book snapshot')
+    updated=updated[:book.start(2)]+safe_json(record_book_metadata())+updated[book.end(2):]
     playoff=PLAYOFF_PATTERN.search(updated)
     if not playoff:raise ValueError('Missing historical playoff data block in HTML')
     brackets=json.loads(PLAYOFF_BRACKETS.read_text(encoding='utf8'))
