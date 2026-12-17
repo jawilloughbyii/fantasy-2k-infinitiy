@@ -480,7 +480,7 @@
 
 /* Verified archived playoff bracket. Qualifiers come from actual ESPN winner-bracket records. */
 .bracket-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:15px}
-.playoff-bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.playoff-bracket{display:grid;grid-template-columns:repeat(var(--playoff-rounds,3),minmax(0,1fr));gap:14px}
 .playoff-round{min-width:0}
 .playoff-round h4{font-size:11px;color:#617890;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
 .playoff-match{background:#f9fbfe;border:1px solid #dfe8f2;border-radius:10px;padding:10px 11px;margin-bottom:11px}
@@ -577,6 +577,7 @@
 <div class="shell"><aside class="side"><div class="brand"><div class="mark">2K</div><div><strong>FANTASY 2K<br>INFINITY</strong><small>LEAGUE REPORT</small></div></div><div class="navcat">WORKSPACE</div>
 <button class="navbtn active" data-tab="overview"><span class="navico">◫</span><span class="text">Overview</span></button>
 <button class="navbtn" data-tab="teams"><span class="navico">◉</span><span class="text">Teams</span></button>
+<button class="navbtn" data-tab="playoffs"><span class="navico">◇</span><span class="text">Playoffs</span></button>
 <button class="navbtn" data-tab="history"><span class="navico">🏆</span><span class="text">History</span></button>
 </aside>
 <nav class="mobile-nav" id="mobileNav"></nav>
@@ -636,8 +637,8 @@ function applyNameMode(){
  button.setAttribute('aria-pressed',String(state.safeNames));
  button.setAttribute('aria-label',state.safeNames?'Show original team names':'Switch team names to safe for work');
 }
-const navTabs=[['overview','Overview'],['teams','Teams'],['history','History']];
-let state={safeNames:false,tab:'overview',teamView:'card',historyView:'records',legacySort:'pf',recordYear:2026,historyYear:2025,playoffYear:2025,draftYear:2026,draftFranchise:'all',draftRound:'all',draftPosition:'all',draftTag:'all',draftQuery:'',selected:3,expandedStanding:null,performanceView:'all',division:'All',sort:'luck',weekRange:'latest',quadrant:'all'};
+const navTabs=[['overview','Overview'],['teams','Teams'],['playoffs','Playoffs'],['history','History']];
+let state={safeNames:false,tab:'overview',teamView:'card',historyView:'records',legacySort:'pf',recordYear:2026,historyYear:2025,playoffYear:2025,postseasonYear:2026,postseasonWeek:'all',draftYear:2026,draftFranchise:'all',draftRound:'all',draftPosition:'all',draftTag:'all',draftQuery:'',selected:3,expandedStanding:null,performanceView:'all',division:'All',sort:'luck',weekRange:'latest',quadrant:'all'};
  let sourceFallback=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,k=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
@@ -1349,12 +1350,45 @@ function recordBookPage(mode){
  return start+'<p class="sublabel">'+games.length+' verified games · '+(year===2026?'Team A/B order is by dashboard ID; ESPN matchup ID unavailable.':'Original ESPN matchup IDs and recorded winning sides.')+'</p>'+table(['Week','Matchup ID','Team A','Score A','Team B','Score B','Recorded winner'],rows)+'</div>';
 }
 
+
+function postseasonRecord(year){
+ const s=historySeason(year),modern=PLAYOFFS.seasons[String(year)];
+ if(!s)return null;
+ if(modern)return {source:s,finalWeek:17,games:modern.games.map(([week,id,sides,winner])=>({week,id,sides:sides.map(([id,seed,points])=>({id,seed,points})),winner})),note:modern.seed_exception_ids.length?'ESPN numeric seeds differ from actual bracket qualification in 2025. Actual winner-bracket participants are authoritative, including Comepig (seed 7).':''};
+ const p=s.postseason;if(!p)return null;
+ return {source:s,finalWeek:p.final_week,games:p.winners_bracket_games.map(m=>({week:m.week,id:m.matchup_id,sides:m.teams.map(t=>({id:t.espn_team_id,seed:null,points:t.points})),winner:m.teams.find(t=>String(t.side).toUpperCase()===m.winner)?.espn_team_id??null})),note:p.bracket_validated?'':'2015: ESPN’s recorded final is authoritative; the semifinal winner field conflicts with the recorded final participants. No inferred advancement is shown.'};
+}
+function playoffsPage(){
+ const year=state.postseasonYear,rec=postseasonRecord(year);
+ const selector='<div><label class="fieldlabel" for="postseasonYear">SEASON</label><select id="postseasonYear" class="select" aria-label="Playoff season">'+recordBookYears.map(y=>'<option value="'+y+'" '+(year===y?'selected':'')+'>'+y+(y>=2018&&y<=2020?' · missing':'')+'</option>').join('')+'</select></div>';
+ const heading='<div class="card">'+section(year+' Playoff Center','Winners bracket · official ESPN results, never inferred from standings',selector)+'</div>';
+ if(!rec)return heading+'<div class="card"><h3 class="sectiontitle">'+(year===Number(METRICS.season)?'Postseason results awaiting verification':'No recovered postseason records')+'</h3><p class="history-note">'+(year===Number(METRICS.season)?'The approved 2026 snapshot contains finalized regular-season Weeks 1–14 only. Official playoff seeds, matchups, byes and scores have not been captured. No bracket, predicted pairing or winner is presented as fact.':'2018–2020 are missing from the recovered league archive.')+'</p>'+(year===Number(METRICS.season)?'<div class="playoff-bracket">'+[15,16,17].map((w,i)=>'<section class="playoff-round"><h4>'+['Quarterfinals','Semifinals','Championship'][i]+' · Week '+w+'</h4><div class="playoff-match"><small>Awaiting official ESPN matchups</small><div class="playoff-side"><span>Participants pending</span><strong>—</strong></div></div></section>').join('')+'</div>':'')+'</div>';
+ const {source,games,finalWeek,note}=rec,summary=historyScoreSummary(source);
+ const weeks=[...new Set(games.map(g=>g.week))].sort((a,b)=>a-b);
+ const round=w=>w===finalWeek?'Championship':w===finalWeek-1?'Semifinals':'Quarterfinals';
+ const team=id=>source.teams.find(t=>t.espn_team_id===id);
+ const name=id=>team(id)?historicalTeamName(team(id),year):'Unknown team';
+ const avg=id=>summary.rows.find(t=>t.espn_team_id===id)?.avg;
+ const final=games.find(g=>g.week===finalWeek&&g.sides.length===2);
+ const qualifiers=new Set(games.flatMap(g=>g.sides.map(t=>t.id))).size;
+ const played=games.filter(g=>g.sides.length===2);
+ const margin=g=>g.sides.length===2?Math.abs(g.sides[0].points-g.sides[1].points):null;
+ const points=g=>g.sides.find(s=>s.id===g.winner)?.points;
+ const formatSide=s=> (s.seed===null?'':'#'+s.seed+' ')+name(s.id);
+ const scorecard=g=>'<div class="playoff-match"><small>'+(g.sides.length===1?'First-round bye':'ESPN matchup '+g.id)+'</small>'+g.sides.map(s=>'<div class="playoff-side '+(s.id===g.winner?'won':'')+'"><span>'+formatSide(s)+'</span><strong>'+fmt(s.points,2)+'</strong></div>').join('')+'<div class="playoff-bye">'+(g.sides.length===1?'Advances automatically':g.winner===null?'Winner not recorded':margin(g)===0?'ESPN recorded tiebreak winner: '+name(g.winner):'Winner: '+name(g.winner)+' · '+fmt(margin(g),2)+' pt margin')+'</div></div>';
+ const kpis='<div class="history-cards" style="margin-bottom:16px"><div class="history-card"><small>Champion</small><strong>'+(final?.winner!=null?name(final.winner):'Unverified')+'</strong><span class="tiny">'+(final?.winner!=null?fmt(points(final),2)+' – '+fmt(final.sides.find(s=>s.id!==final.winner).points,2):'')+'</span></div><div class="history-card"><small>Playoff format</small><strong>'+qualifiers+' teams · '+games.filter(g=>g.sides.length===1).length+' byes</strong><span class="tiny">Weeks '+weeks[0]+'–'+finalWeek+'</span></div><div class="history-card"><small>Closest game</small><strong>'+fmt(Math.min(...played.map(margin)),2)+' pts</strong><span class="tiny">Competitive games only</span></div></div>';
+ const bracket='<div class="card">'+section('Winners bracket','Actual participants and results by round; no inferred fixed advancement paths')+kpis+'<div class="playoff-bracket" style="--playoff-rounds:'+weeks.length+'">'+weeks.map(w=>'<section class="playoff-round"><h4>'+round(w)+' · Week '+w+'</h4>'+games.filter(g=>g.week===w).map(scorecard).join('')+'</section>').join('')+'</div>'+(note?'<p class="playoff-note">'+esc(note)+'</p>':'')+'</div>';
+ const filter='<div><label class="fieldlabel" for="postseasonWeek">ROUND</label><select id="postseasonWeek" class="select" aria-label="Filter playoff matchups"><option value="all">All rounds</option>'+weeks.map(w=>'<option value="'+w+'" '+(String(w)===state.postseasonWeek?'selected':'')+'>'+round(w)+'</option>').join('')+'</select></div>';
+ const rows=games.filter(g=>state.postseasonWeek==='all'||String(g.week)===state.postseasonWeek).map(g=>'<tr><td>'+round(g.week)+'</td><td class="num">'+g.week+'</td><td>'+formatSide(g.sides[0])+'</td><td class="num">'+fmt(g.sides[0].points,2)+'</td><td class="num">'+sign(g.sides[0].points-avg(g.sides[0].id),2)+'</td><td>'+(g.sides[1]?formatSide(g.sides[1]):'Bye')+'</td><td class="num">'+(g.sides[1]?fmt(g.sides[1].points,2):'—')+'</td><td class="num">'+(g.sides[1]?sign(g.sides[1].points-avg(g.sides[1].id),2):'—')+'</td><td class="num">'+(margin(g)===null?'—':fmt(margin(g),2))+'</td><td>'+(g.winner!==null?name(g.winner):'—')+'</td><td class="num">'+g.id+'</td></tr>').join('');
+ return heading+bracket+'<div class="card">'+section('Playoff matchup log','Finalized ESPN scores · compare with each team’s own regular-season PF/game',filter)+'<div class="tablewrap"><table class="history-table"><thead><tr><th>Round</th><th>Week</th><th>Team A</th><th>PF</th><th>vs reg. avg.</th><th>Team B</th><th>PF</th><th>vs reg. avg.</th><th>Margin</th><th>Winner</th><th>ESPN ID</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="history-note">A bye score is recorded but does not count as a competitive playoff win. ESPN decides tied games. Archived seeds unavailable for the original four-team format. No consolation bracket or projected outcomes are included.</p></div>';
+}
+
 function historyPage(){
  return viewSwitch('history',[['records','Season Records'],['scores','Weekly Scores'],['games','Matchups'],['titles','Championships'],['draft','Draft History'],['yearbook','Yearbook'],['legacy','Franchise Legacy']],state.historyView)+(['records','scores','games'].includes(state.historyView)?recordBookPage(state.historyView):state.historyView==='legacy'?historyLegacy():state.historyView==='titles'?historyChampions():state.historyView==='draft'?draftPage():historyYearbook());
 }
 
-const titles={overview:['League Performance','All-Play first · compare scoring, actual records and schedule luck.'],teams:['Teams','One franchise · Report Card, Team DNA and Lineup Quality.'],history:['History','League record book · source records, scores, matchups, drafts and championships.']};
-const functions={overview,teams:teamsPage,history:historyPage};
+const titles={overview:['League Performance','All-Play first · compare scoring, actual records and schedule luck.'],teams:['Teams','One franchise · Report Card, Team DNA and Lineup Quality.'],playoffs:['Playoffs','Season brackets, actual playoff matchups and scoring performance.'],history:['History','League record book · source records, scores, matchups, drafts and championships.']};
+const functions={overview,teams:teamsPage,playoffs:playoffsPage,history:historyPage};
 function render(){document.getElementById('view').innerHTML=functions[state.tab]();document.getElementById('pageTitle').textContent=titles[state.tab][0];document.getElementById('intro').textContent=titles[state.tab][1];document.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('active',el.dataset.tab===state.tab));document.getElementById('teamSelect').value=String(state.selected);document.getElementById('weekStatus').textContent=`${METRICS.season} · Finalized through Week ${DB.completedThrough}${sourceFallback?' · Embedded approved copy':''}`;const mobile=document.getElementById('mobileSection');if(mobile)mobile.value=state.tab;document.getElementById('teamSelect').innerHTML=teams.map(t=>`<option value="${t.id}">${teamNameText(t)}</option>`).join('');document.getElementById('teamSelect').value=String(state.selected);if(state.safeNames)applyNameMode();else{const button=document.getElementById('nameMode');button.textContent='NSFW · Show SFW';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Switch team names to safe for work');}}
 function init(){document.getElementById('teamSelect').innerHTML=teams.map(t=>`<option value="${t.id}">${teamNameText(t)}</option>`).join('');document.getElementById('mobileNav').innerHTML=`<label for="mobileSection">EXPLORE</label><select id="mobileSection" aria-label="Dashboard section">${navTabs.map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select>`;document.getElementById('mobileSection').addEventListener('change',e=>{state.tab=e.target.value;render();window.scrollTo(0,0)});render()}
 document.getElementById('nameMode').addEventListener('click',()=>{state.safeNames=!state.safeNames;render();});
@@ -1384,6 +1418,8 @@ document.addEventListener('change',e=>{
  if(e.target.id==='legacySort'){if(['pf','avg','relative','apPct','seasons','above','pfLeads','titles'].includes(e.target.value)){state.legacySort=e.target.value;render();}}
  if(e.target.id==='recordYear'){const year=Number(e.target.value);if(recordBookYears.includes(year)){state.recordYear=year;render();}}
  if(e.target.id==='historyYear'){const year=Number(e.target.value);if(HISTORICAL_SCORES.seasons.some(s=>s.year===year)){state.historyYear=year;render();}}
+ if(e.target.id==='postseasonYear'){const year=Number(e.target.value);if(recordBookYears.includes(year)){state.postseasonYear=year;state.postseasonWeek='all';render();}}
+ if(e.target.id==='postseasonWeek'){if(['all','15','16','17'].includes(e.target.value)){state.postseasonWeek=e.target.value;render();}}
  if(e.target.id==='playoffYear'){const year=Number(e.target.value);if(PLAYOFFS.seasons[String(year)]||historySeason(year)?.postseason){state.playoffYear=year;render();}}
  if(e.target.id==='draftYear'){const year=Number(e.target.value);if([...DRAFTS.seasons,...LEGACY_DRAFTS.seasons].some(s=>s.year===year)){state.draftYear=year;state.draftFranchise='all';state.draftRound='all';state.draftPosition='all';state.draftTag='all';state.draftQuery='';render();}}
  if(e.target.id==='draftFranchise'){state.draftFranchise=e.target.value;render();}
