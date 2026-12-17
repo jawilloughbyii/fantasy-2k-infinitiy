@@ -119,7 +119,7 @@ const doc={
 const fetch=async()=>({ok:true,json:async()=>data});
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(script,'Dashboard JavaScript missing');
-const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats};})();');
+const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats,playoffPairStats,playoffRosterStats};})();');
 assert.notEqual(instrumented,script[1],'Champion renderer test hook could not be installed');
 const sandbox={document:doc,window:{scrollTo(){}},fetch,console};
 vm.runInNewContext(instrumented,sandbox,{timeout:5000});
@@ -429,6 +429,10 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  assert.ok(view.includes('2025 Playoff bracket')&&view.includes('Comepig')&&view.includes('seed 7'),'2025 bracket and seeding caveat appear');
  let playoffView=tab('playoffs');
  assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Postseason results awaiting verification')&&!playoffView.includes('Playoff matchup log'));
+ events.change({target:{id:'previewA',value:'1'}});events.change({target:{id:'previewB',value:'2'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('comparison only')&&playoffView.includes('Matchup charts')&&playoffView.includes('Roster ceiling'));
+ const rosterStats=names.playoffRosterStats(2026,1,15);assert.ok(rosterStats.efficiency>0&&rosterStats.ceiling>0&&rosterStats.swr>0);
+ assert.ok(Math.abs(rosterStats.ceiling*rosterStats.efficiency/100-rosterStats.swr)<1e-8);
  events.change({target:{id:'postseasonYear',value:'2025'}});playoffView=node('view').innerHTML;
  assert.ok(playoffView.includes('2025 Playoff Center')&&playoffView.includes('134.38')&&playoffView.includes('91.96')&&playoffView.includes('Comepig')&&!playoffView.includes('Closest game')&&!playoffView.includes('<th>Margin</th>')&&playoffView.includes('Head-to-head matchup analysis')&&playoffView.includes('Playoff matchup log'));
  const postseason=names.postseasonRecord(2025),champGame=postseason.games.find(g=>g.week===17),general=names.playoffScoutingStats(postseason,champGame,1,8),jazz=names.playoffScoutingStats(postseason,champGame,8,1);
@@ -436,6 +440,11 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  assert.ok(Math.abs(jazz.recent-(125.54+156.62+146.50)/3)<1e-8);
  assert.equal(general.playoffAvg,130.02);
  assert.equal(general.head,null,'Missing actual pairings are not inferred');
+ assert.equal(general.efficiency,null);assert.equal(general.ceiling,null);
+ assert.ok(Math.abs(general.model+jazz.model-100)<1e-9);
+ assert.ok(Math.abs(general.pairPct+jazz.pairPct-100)<1e-9);
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(names.playoffPairStats([10,20,30],[20,20,10]))),{wins:1,losses:1,ties:1,model:100*5.5/9});
+ assert.ok(playoffView.includes('Matchup charts')&&playoffView.includes('Pairwise all-play record')&&playoffView.includes('Last 3 scoring weeks volatility'));
  events.change({target:{id:'postseasonMatch',value:'72'}});playoffView=node('view').innerHTML;
  assert.ok(playoffView.includes('Quarterfinals · Week 15 · pre-matchup scouting snapshot'));
  assert.equal(names.playoffScoutingStats(postseason,postseason.games.find(g=>g.id===72),8,9).playoffAvg,null);
