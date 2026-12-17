@@ -105,7 +105,7 @@ assert.ok(html.includes('const RANK_COLORS=METRICS.rankColors;'));
 const elements=new Map(),events={};
 function node(id){
  if(!elements.has(id))elements.set(id,{
-  id,innerHTML:'',textContent:'',value:'',title:'',listeners:{},
+  id,innerHTML:'',textContent:'',value:'',title:'',listeners:{},style:{},
   classList:{toggle(){}},
   addEventListener(name,handler){this.listeners[name]=handler},
   setAttribute(name,value){this[name]=String(value)}
@@ -119,7 +119,7 @@ const doc={
 const fetch=async()=>({ok:true,json:async()=>data});
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(script,'Dashboard JavaScript missing');
-const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats,playoffPairStats,playoffRosterStats};})();');
+const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats,playoffPairStats,playoffRosterStats,currentPostseason2026};})();');
 assert.notEqual(instrumented,script[1],'Champion renderer test hook could not be installed');
 const sandbox={document:doc,window:{scrollTo(){}},fetch,console};
 vm.runInNewContext(instrumented,sandbox,{timeout:5000});
@@ -428,9 +428,17 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  assert.ok(view.includes('Quattro Padres'),'The current Padres franchise is identified for its historical title');
  assert.ok(view.includes('2025 Playoff bracket')&&view.includes('Comepig')&&view.includes('seed 7'),'2025 bracket and seeding caveat appear');
  let playoffView=tab('playoffs');
- assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Postseason results awaiting verification')&&!playoffView.includes('Playoff matchup log'));
- events.change({target:{id:'previewA',value:'1'}});events.change({target:{id:'previewB',value:'2'}});playoffView=node('view').innerHTML;
- assert.ok(playoffView.includes('comparison only')&&playoffView.includes('Matchup charts')&&playoffView.includes('Roster ceiling'));
+ assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Consolation ladder')&&playoffView.includes('Final score pending')&&!playoffView.includes('Choose franchise')&&!playoffView.includes('Actual final score'));
+ assert.ok(playoffView.includes('Matchup charts')&&playoffView.includes('Roster ceiling')&&playoffView.includes('Viewing matchup analytics'));
+ assert.equal(node('teamControls').style.display,'none');
+ const currentGames=names.currentPostseason2026().games;
+ assert.deepStrictEqual(JSON.parse(JSON.stringify(currentGames.map(g=>[g.bracket,g.sides.map(s=>[s.id,s.seed])]))),[['winners',[[10,1]]],['winners',[[1,4],[5,3]]],['winners',[[4,7],[2,5]]],['winners',[[8,2]]],['consolation',[[7,8],[6,6]]],['consolation',[[3,10],[9,9]]]]);
+ assert.ok(currentGames.every(g=>g.winner===null&&g.sides.every(s=>s.points===null)));
+ assert.equal(new Set(currentGames.flatMap(g=>g.sides.map(s=>s.id))).size,10);
+ click('[data-postseason-match]',{postseasonMatch:'1503'});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('Viewing matchup analytics')&&playoffView.split('id="playoffScouting"')[1].includes('Golden Ponies'));
+ click('[data-postseason-match]',{postseasonMatch:'1505'});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('Consolation ladder · Week 15 · pre-matchup scouting snapshot')&&playoffView.split('id="playoffScouting"')[1].includes('Got Rice?'));
  const rosterStats=names.playoffRosterStats(2026,1,15);assert.ok(rosterStats.efficiency>0&&rosterStats.ceiling>0&&rosterStats.swr>0);
  assert.ok(Math.abs(rosterStats.ceiling*rosterStats.efficiency/100-rosterStats.swr)<1e-8);
  events.change({target:{id:'postseasonYear',value:'2025'}});playoffView=node('view').innerHTML;
