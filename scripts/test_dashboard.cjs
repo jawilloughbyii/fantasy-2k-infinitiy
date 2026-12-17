@@ -105,7 +105,7 @@ assert.ok(html.includes('const RANK_COLORS=METRICS.rankColors;'));
 const elements=new Map(),events={};
 function node(id){
  if(!elements.has(id))elements.set(id,{
-  id,innerHTML:'',textContent:'',value:'',title:'',listeners:{},
+  id,innerHTML:'',textContent:'',value:'',title:'',listeners:{},style:{},
   classList:{toggle(){}},
   addEventListener(name,handler){this.listeners[name]=handler},
   setAttribute(name,value){this[name]=String(value)}
@@ -430,6 +430,7 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  let playoffView=tab('playoffs');
  assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Consolation ladder')&&playoffView.includes('Final score pending')&&!playoffView.includes('Choose franchise')&&!playoffView.includes('Actual final score'));
  assert.ok(playoffView.includes('Matchup charts')&&playoffView.includes('Roster ceiling')&&playoffView.includes('Viewing matchup analytics'));
+ assert.equal(node('teamControls').style.display,'none');
  const currentGames=names.currentPostseason2026().games;
  assert.deepStrictEqual(JSON.parse(JSON.stringify(currentGames.map(g=>[g.bracket,g.sides.map(s=>[s.id,s.seed])]))),[['winners',[[10,1]]],['winners',[[1,4],[5,3]]],['winners',[[4,7],[2,5]]],['winners',[[8,2]]],['consolation',[[7,8],[6,6]]],['consolation',[[3,10],[9,9]]]]);
  assert.ok(currentGames.every(g=>g.winner===null&&g.sides.every(s=>s.points===null)));
