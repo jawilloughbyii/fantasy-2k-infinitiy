@@ -119,7 +119,7 @@ const doc={
 const fetch=async()=>({ok:true,json:async()=>data});
 const script=html.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(script,'Dashboard JavaScript missing');
-const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows};})();');
+const instrumented=script[1].replace(/\}\)\(\);\s*$/,'globalThis.__championshipTest={franchiseFor,championshipYears,teamName,raceModel,allTimeFranchiseRows,postseasonRecord,playoffScoutingStats};})();');
 assert.notEqual(instrumented,script[1],'Champion renderer test hook could not be installed');
 const sandbox={document:doc,window:{scrollTo(){}},fetch,console};
 vm.runInNewContext(instrumented,sandbox,{timeout:5000});
@@ -193,7 +193,7 @@ async function main(){
  const tab=name=>{click('[data-tab]',{tab:name});return node('view').innerHTML;};
  const sub=(kind,value)=>{click('[data-'+kind+'-view]',{[kind+'View']:value});return node('view').innerHTML;};
  assert.deepStrictEqual((html.match(/class="navbtn[^"]*" data-tab="[^"]+"/g)||[]).map(x=>x.match(/data-tab="([^"]+)"/)[1]),['overview','teams','playoffs','history']);
- assert.equal((node('mobileNav').innerHTML.match(/<option value=/g)||[]).length,3,'Mobile navigation also has three destinations');
+ assert.equal((node('mobileNav').innerHTML.match(/<option value=/g)||[]).length,4,'Mobile navigation has four destinations');
  assert.ok(html.includes('id="weekStatus"')&&!html.includes('id="sourceStatus"')&&!html.includes('id="sideStatus"')&&!html.includes('id="footerStatus"'),'Only one persistent data-status indicator remains');
  assert.equal(node('weekStatus').textContent,`2026 · Finalized through Week ${data.completedThrough}`,'Data-status indicator is based on approved completed weeks');
  assert.ok(view.includes('<h2>League Performance</h2>')&&view.includes('Schedule luck · extra wins'),'Overview presents performance rankings and independent schedule luck');
@@ -430,9 +430,17 @@ assert.ok(previousRank>=0 && pfOrder[previousRank+1] && node('teamSelect').value
  let playoffView=tab('playoffs');
  assert.ok(playoffView.includes('2026 Playoff Center')&&playoffView.includes('Postseason results awaiting verification')&&!playoffView.includes('Playoff matchup log'));
  events.change({target:{id:'postseasonYear',value:'2025'}});playoffView=node('view').innerHTML;
- assert.ok(playoffView.includes('2025 Playoff Center')&&playoffView.includes('134.38')&&playoffView.includes('91.96')&&playoffView.includes('Comepig')&&playoffView.includes('0.16 pts')&&playoffView.includes('Playoff matchup log'));
+ assert.ok(playoffView.includes('2025 Playoff Center')&&playoffView.includes('134.38')&&playoffView.includes('91.96')&&playoffView.includes('Comepig')&&!playoffView.includes('Closest game')&&!playoffView.includes('<th>Margin</th>')&&playoffView.includes('Head-to-head matchup analysis')&&playoffView.includes('Playoff matchup log'));
+ const postseason=names.postseasonRecord(2025),champGame=postseason.games.find(g=>g.week===17),general=names.playoffScoutingStats(postseason,champGame,1,8),jazz=names.playoffScoutingStats(postseason,champGame,8,1);
+ assert.ok(Math.abs(general.recent-(144.84+114.46+130.02)/3)<1e-8,'Recent form excludes selected game and includes prior bye score');
+ assert.ok(Math.abs(jazz.recent-(125.54+156.62+146.50)/3)<1e-8);
+ assert.equal(general.playoffAvg,130.02);
+ assert.equal(general.head,null,'Missing actual pairings are not inferred');
+ events.change({target:{id:'postseasonMatch',value:'72'}});playoffView=node('view').innerHTML;
+ assert.ok(playoffView.includes('Quarterfinals · Week 15 · pre-matchup scouting snapshot'));
+ assert.equal(names.playoffScoutingStats(postseason,postseason.games.find(g=>g.id===72),8,9).playoffAvg,null);
  events.change({target:{id:'postseasonWeek',value:'17'}});playoffView=node('view').innerHTML;
- assert.equal((playoffView.split('<tbody>')[1].split('</tbody>')[0].match(/<tr>/g)||[]).length,1,'Round filter limits matchup table');
+ assert.equal((playoffView.split('<tbody>').at(-1).split('</tbody>')[0].match(/<tr>/g)||[]).length,1,'Round filter limits matchup table');
  events.change({target:{id:'postseasonYear',value:'2014'}});playoffView=node('view').innerHTML;
  assert.ok(playoffView.includes('ESPN recorded tiebreak winner')&&playoffView.includes('4 teams · 0 byes'));
  events.change({target:{id:'postseasonYear',value:'2015'}});assert.ok(node('view').innerHTML.includes('semifinal winner field conflicts'));
