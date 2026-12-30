@@ -1394,7 +1394,7 @@ function playoffScoutingCharts(stats){
 function playoffScoutingStats(rec,game,id,opponentId){
  const season=rec.source,team=season.teams.find(t=>t.espn_team_id===id),scores=team.scores,baseline=mean(scores),league=mean(season.teams.flatMap(t=>t.scores));
  // Freeze at kickoff: only regular-season scores and earlier archived postseason scoring weeks.
- const prior=rec.games.filter(g=>g.week<game.week&&g.sides.some(s=>s.id===id)).sort((a,b)=>a.week-b.week);
+ const prior=rec.games.filter(g=>g.week<game.week&&!g.preview&&g.sides.some(s=>s.id===id&&Number.isFinite(s.points))).sort((a,b)=>a.week-b.week);
  const recent=[...scores,...prior.map(g=>g.sides.find(s=>s.id===id).points)].slice(-3);
  const competitive=prior.filter(g=>g.sides.length===2);
  let ap=0,comparisons=0,top3=0;
@@ -1419,26 +1419,223 @@ function playoffScoutingCard(rec,game,formatSide,round){
 // IDs below are ESPN team IDs (not seeds); local matchup keys are not ESPN matchup IDs.
 // 0.0 in the pregame screen is not a finalized score.
 const CURRENT_POSTSEASON_2026=[
- {id:1501,bracket:'winners',sides:[[10,1]]},
- {id:1502,bracket:'winners',sides:[[1,4],[5,3]]},
- {id:1503,bracket:'winners',sides:[[4,7],[2,5]]},
- {id:1504,bracket:'winners',sides:[[8,2]]},
- {id:1505,bracket:'consolation',sides:[[7,8],[6,6]]},
- {id:1506,bracket:'consolation',sides:[[3,10],[9,9]]}
+ {
+  "id": 71,
+  "week": 15,
+  "bracket": "winners",
+  "preview": false,
+  "sides": [
+   {
+    "id": 10,
+    "seed": 1,
+    "points": 146.84
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 72,
+  "week": 15,
+  "bracket": "winners",
+  "preview": false,
+  "sides": [
+   {
+    "id": 5,
+    "seed": 3,
+    "points": 142.08
+   },
+   {
+    "id": 1,
+    "seed": 4,
+    "points": 107.48
+   }
+  ],
+  "winner": 5
+ },
+ {
+  "id": 73,
+  "week": 15,
+  "bracket": "winners",
+  "preview": false,
+  "sides": [
+   {
+    "id": 2,
+    "seed": 5,
+    "points": 115.26
+   },
+   {
+    "id": 4,
+    "seed": 7,
+    "points": 113.28
+   }
+  ],
+  "winner": 2
+ },
+ {
+  "id": 74,
+  "week": 15,
+  "bracket": "winners",
+  "preview": false,
+  "sides": [
+   {
+    "id": 8,
+    "seed": 2,
+    "points": 90.1
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 75,
+  "week": 15,
+  "bracket": "consolation",
+  "preview": false,
+  "sides": [
+   {
+    "id": 6,
+    "seed": 6,
+    "points": 133.5
+   },
+   {
+    "id": 7,
+    "seed": 8,
+    "points": 70.94
+   }
+  ],
+  "winner": 6
+ },
+ {
+  "id": 76,
+  "week": 15,
+  "bracket": "consolation",
+  "preview": false,
+  "sides": [
+   {
+    "id": 9,
+    "seed": 9,
+    "points": 122.08
+   },
+   {
+    "id": 3,
+    "seed": 10,
+    "points": 129.98
+   }
+  ],
+  "winner": 3
+ },
+ {
+  "id": 77,
+  "week": 16,
+  "bracket": "winners",
+  "preview": true,
+  "sides": [
+   {
+    "id": 10,
+    "seed": 1,
+    "points": null
+   },
+   {
+    "id": 5,
+    "seed": 3,
+    "points": null
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 78,
+  "week": 16,
+  "bracket": "winners",
+  "preview": true,
+  "sides": [
+   {
+    "id": 8,
+    "seed": 2,
+    "points": null
+   },
+   {
+    "id": 2,
+    "seed": 5,
+    "points": null
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 79,
+  "week": 16,
+  "bracket": "placement",
+  "preview": true,
+  "sides": [
+   {
+    "id": 1,
+    "seed": 4,
+    "points": null
+   },
+   {
+    "id": 4,
+    "seed": 7,
+    "points": null
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 80,
+  "week": 16,
+  "bracket": "consolation",
+  "preview": true,
+  "sides": [
+   {
+    "id": 6,
+    "seed": 6,
+    "points": null
+   },
+   {
+    "id": 7,
+    "seed": 8,
+    "points": null
+   }
+  ],
+  "winner": null
+ },
+ {
+  "id": 81,
+  "week": 16,
+  "bracket": "consolation",
+  "preview": true,
+  "sides": [
+   {
+    "id": 9,
+    "seed": 9,
+    "points": null
+   },
+   {
+    "id": 3,
+    "seed": 10,
+    "points": null
+   }
+  ],
+  "winner": null
+ }
 ];
 function currentPostseason2026(){
- return {source:recordBookSeason(2026),finalWeek:17,games:CURRENT_POSTSEASON_2026.map(g=>({...g,week:15,preview:true,sides:g.sides.map(([id,seed])=>({id,seed,points:null})),winner:null}))};
+ return {source:recordBookSeason(2026),finalWeek:17,games:CURRENT_POSTSEASON_2026};
 }
+
 function currentPlayoffsPage(heading){
  const rec=currentPostseason2026(),games=rec.games,source=rec.source;
  const formatSide=s=>{const team=source.teams.find(t=>t.espn_team_id===s.id);return '#'+s.seed+' '+historicalTeamName(team,2026);};
- const selected=games.find(g=>g.id===state.postseasonMatch&&g.sides.length===2)||games.find(g=>g.sides.length===2);
- const card=g=>'<div class="playoff-match" '+(selected.id===g.id?'style="outline:2px solid #267b68"':'')+'><small>'+(g.sides.length===1?'First-round bye':'Scheduled · score pending')+'</small>'+g.sides.map(s=>'<div class="playoff-side"><span>'+formatSide(s)+'</span><strong>'+(g.sides.length===1?'BYE':'—')+'</strong></div>').join('')+(g.sides.length===1?'<div class="playoff-bye">Advances to semifinal</div>':'<button class="action" data-postseason-match="'+g.id+'" aria-pressed="'+(selected.id===g.id)+'">'+(selected.id===g.id?'Viewing matchup analytics':'View matchup analytics →')+'</button>')+'</div>';
- const pending=(title,body)=>'<section class="playoff-round"><h4>'+title+'</h4><div class="playoff-match"><small>'+body+'</small><div class="playoff-side"><span>Participants pending</span><strong>—</strong></div></div></section>';
- const bracket='<div class="card">'+section('Winners bracket','Week 15 · actual ESPN app pairings · 6 teams, 2 byes')+'<div class="playoff-bracket"><section class="playoff-round"><h4>Quarterfinals · Week 15</h4>'+games.filter(g=>g.bracket==='winners').map(card).join('')+'</section>'+pending('Semifinals · Week 16','Awaiting confirmed advancement')+pending('Championship · Week 17','Awaiting confirmed finalists')+'</div><p class="playoff-note">ESPN places seed 7 Golden Ponies in the winners bracket and seed 6 Got Rice? in consolation. Actual assignments take priority over numerical seeds. Later pairings are not inferred.</p></div>';
- const consolation='<div class="card">'+section('Consolation ladder','Week 15 · actual ESPN app pairings')+'<div class="playoff-bracket" style="--playoff-rounds:2">'+games.filter(g=>g.bracket==='consolation').map(card).join('')+'</div></div>';
+ const competitive=games.filter(g=>g.sides.length===2);
+ const selected=competitive.find(g=>g.id===state.postseasonMatch)||competitive.find(g=>g.bracket==='winners'&&g.week===Math.max(...competitive.filter(x=>x.bracket==='winners').map(x=>x.week)))||competitive[0];
+ const card=g=>'<div class="playoff-match" '+(selected.id===g.id?'style="outline:2px solid #267b68"':'')+'><small>'+(g.sides.length===1?'First-round bye':g.preview?'Scheduled · score pending':'Final · ESPN matchup '+g.id)+'</small>'+g.sides.map(s=>'<div class="playoff-side '+(s.id===g.winner?'won':'')+'"><span>'+formatSide(s)+'</span><strong>'+(s.points==null?'—':fmt(s.points,2))+'</strong></div>').join('')+(g.sides.length===1?'<div class="playoff-bye">Advances to semifinal</div>':'<button class="action" data-postseason-match="'+g.id+'" aria-pressed="'+(selected.id===g.id)+'">'+(selected.id===g.id?'Viewing matchup analytics':'View matchup analytics →')+'</button>')+'</div>';
+ const roundName=w=>w===15?'Quarterfinals':w===16?'Semifinals':'Championship';
+ const round=(w,types,title)=>'<section class="playoff-round"><h4>'+title+' · Week '+w+'</h4>'+((games.filter(g=>g.week===w&&types.includes(g.bracket)).map(card).join(''))||'<div class="playoff-match"><small>Awaiting confirmed participants</small><div class="playoff-side"><span>Participants pending</span><strong>—</strong></div></div>')+'</section>';
+ const bracket='<div class="card">'+section('Winners bracket','Official ESPN results and pairings · 6 teams, 2 byes')+'<div class="playoff-bracket">'+[15,16,17].map(w=>round(w,['winners'],roundName(w))).join('')+'</div><p class="playoff-note">ESPN places seed 7 Golden Ponies in the winners bracket and seed 6 Got Rice? in consolation. Actual assignments take priority over numerical seeds. Later pairings are not inferred.</p></div>';
+ const consolation='<div class="card">'+section('Consolation ladder','Official ESPN results and scheduled matchups')+'<div class="playoff-bracket">'+[15,16,17].map(w=>round(w,['consolation','placement'],'Consolation / placement')).join('')+'</div></div>';
  const intro='<div class="card">'+section('Matchup scouting','Click a competitive matchup above to compare the two teams. No team selector required.')+'<p class="sublabel">'+formatSide(selected.sides[0])+' vs '+formatSide(selected.sides[1])+'</p></div>';
- return heading+bracket+consolation+intro+playoffScoutingCard(rec,selected,formatSide,()=>selected.bracket==='winners'?'Quarterfinals':'Consolation ladder')+'<p class="history-note">Source: league member’s ESPN app screenshots captured December 16, 2026. Matchups and seeds are screenshot-confirmed; no finalized Week 15 scores or ESPN matchup IDs have been captured. Pregame 0.0 values are displayed as pending. Regular-season analytics use the approved Week 14 snapshot.</p>';
+ const rows=games.map(g=>'<tr><td>'+g.week+'</td><td>'+g.bracket+'</td><td>'+formatSide(g.sides[0])+'</td><td>'+(g.sides[0].points==null?'—':fmt(g.sides[0].points,2))+'</td><td>'+(g.sides[1]?formatSide(g.sides[1]):'Bye')+'</td><td>'+(g.sides[1]?.points==null?'—':fmt(g.sides[1].points,2))+'</td><td>'+(g.preview?'Pending':g.winner==null?'Bye':formatSide(g.sides.find(s=>s.id===g.winner)))+'</td><td>'+g.id+'</td></tr>').join('');
+ return heading+bracket+consolation+intro+playoffScoutingCard(rec,selected,formatSide,w=>selected.bracket==='winners'?roundName(w):'Consolation ladder')+'<div class="card">'+section('Playoff matchup log','ESPN IDs, actual results and confirmed pairings')+'<div class="tablewrap"><table class="history-table"><thead><tr><th>Week</th><th>Bracket</th><th>Team A</th><th>PF</th><th>Team B</th><th>PF</th><th>Result</th><th>ESPN ID</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+"<p class=\"history-note\">Source: authenticated ESPN capture December 26, 2026, <a href=\"https://github.com/jawilloughbyii/fantasy-2k-infinitiy/actions/runs/51971474738\">workflow 51971474738</a>. Final results through Week 15. Scheduled scores are pending, not zero. Regular-season metrics remain frozen through Week 14; recent form incorporates finalized earlier postseason weeks, including bye scores.</p>";
 }
 
 function playoffsPage(){
