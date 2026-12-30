@@ -111,7 +111,7 @@ def main():
     if not s2 or not swid:
         raise RuntimeError("Missing GitHub Actions ESPN secrets")
     OUT.mkdir(parents=True, exist_ok=True)
-    # Current-season read-only capture; keep archived-season verification unchanged.
+    # Refresh current-season read-only capture (2026-12-30); keep archived-season verification unchanged.
     current = sanitize(fetch(2026, 418244680, f"espn_s2={s2}; SWID={swid}"), 2026, 418244680)
     (OUT / "season_2026.json").write_text(json.dumps(current, indent=2) + "\n")
     print("CURRENT_POSTSEASON_2026 " + json.dumps(current, separators=(",", ":")))
